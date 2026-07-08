@@ -1,0 +1,63 @@
+name: Deploy Fabric items
+
+# Automatically deploys the Fabric items in this repo (Reports, Semantic Models,
+# Notebooks, Pipelines, Environments) to the Amol_dev workspace whenever an item
+# is added or changed on `main`. Uses Microsoft's fabric-cicd library.
+#
+# REQUIRED repository configuration (Settings > Secrets and variables > Actions):
+#   Secrets:
+#     AZURE_TENANT_ID      - Entra tenant (directory) ID of the service principal
+#     AZURE_CLIENT_ID      - App registration (service principal) client ID
+#     AZURE_CLIENT_SECRET  - A client secret for that app registration
+#   Variables:
+#     FABRIC_WORKSPACE_ID  - 9e818cab-e3c8-481c-bf38-1793992f9777  (Amol_dev)
+#
+# One-time prerequisites (see the notes in deploy/deploy_fabric.py):
+#   1. The service principal must be a Member (or Admin) of the Amol_dev workspace.
+#   2. Fabric tenant setting "Service principals can use Fabric APIs" must be ON
+#      (optionally scoped to a security group that contains the SP).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.Report/**"
+      - "**/*.SemanticModel/**"
+      - "**/*.Notebook/**"
+      - "**/*.DataPipeline/**"
+      - "**/*.Environment/**"
+      - "**/*.Lakehouse/**"
+      - "deploy/**"
+      - ".github/workflows/deploy-fabric.yml"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+# Never run two deployments to the same workspace at once.
+concurrency:
+  group: deploy-fabric
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install fabric-cicd
+        run: pip install --upgrade fabric-cicd azure-identity
+
+      - name: Deploy items to Fabric
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          FABRIC_WORKSPACE_ID: ${{ vars.FABRIC_WORKSPACE_ID }}
+        run: python deploy/deploy_fabric.py
