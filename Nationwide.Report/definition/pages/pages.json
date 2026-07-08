@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "book_overview",
+    "claims_exec_p1",
+    "claims_ops_p2"
+  ],
+  "activePageName": "book_overview",
+  "landingPageName": "book_overview"
+}

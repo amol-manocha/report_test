@@ -1,0 +1,269 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "372214a2de667f489948",
+  "position": {
+    "x": 306,
+    "y": 776,
+    "z": 10000,
+    "height": 200,
+    "width": 1582,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "claims_fact"
+                    }
+                  },
+                  "Property": "Claim_ID"
+                }
+              },
+              "queryRef": "claims_fact.Claim_ID",
+              "nativeQueryRef": "Claim_ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "claims_fact"
+                    }
+                  },
+                  "Property": "Claim_Date"
+                }
+              },
+              "queryRef": "claims_fact.Claim_Date",
+              "nativeQueryRef": "Claim_Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "customer_dim"
+                    }
+                  },
+                  "Property": "Customer_Name"
+                }
+              },
+              "queryRef": "customer_dim.Customer_Name",
+              "nativeQueryRef": "Customer_Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vehicle_dim"
+                    }
+                  },
+                  "Property": "Make"
+                }
+              },
+              "queryRef": "vehicle_dim.Make",
+              "nativeQueryRef": "Make"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vehicle_dim"
+                    }
+                  },
+                  "Property": "Model"
+                }
+              },
+              "queryRef": "vehicle_dim.Model",
+              "nativeQueryRef": "Model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "claimtype_dim"
+                    }
+                  },
+                  "Property": "Claim_Type_Name"
+                }
+              },
+              "queryRef": "claimtype_dim.Claim_Type_Name",
+              "nativeQueryRef": "Claim_Type_Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "claims_fact"
+                    }
+                  },
+                  "Property": "Claim_Amount"
+                }
+              },
+              "queryRef": "claims_fact.Claim_Amount",
+              "nativeQueryRef": "Claim_Amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "claims_fact"
+                    }
+                  },
+                  "Property": "Claim_Status"
+                }
+              },
+              "queryRef": "claims_fact.Claim_Status",
+              "nativeQueryRef": "Claim_Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "adjuster_dim"
+                    }
+                  },
+                  "Property": "Adjuster_Name"
+                }
+              },
+              "queryRef": "adjuster_dim.Adjuster_Name",
+              "nativeQueryRef": "Adjuster_Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "repair_shop_dim"
+                    }
+                  },
+                  "Property": "Shop_Name"
+                }
+              },
+              "queryRef": "repair_shop_dim.Shop_Name",
+              "nativeQueryRef": "Shop_Name"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Claim Detail'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F2A37'"
+                    }
+                  }
+                }
+              }
+            },
+            "heading": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Heading3'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Individual claims across the current filter selection'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "italic": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#8A94A6'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Copilot Readiness Review — autoclaims_sm</title>
+<style>
+  :root{
+    --navy:#1C3A5E; --navy2:#21426B; --steel:#9DB1C7; --ink:#1F2A37;
+    --muted:#5B6B7E; --line:#E3E7EC; --bg:#F4F6F9; --card:#FFFFFF;
+    --crit:#B4434E; --warn:#C08A3E; --ok:#3F7D5C; --info:#2E7D8A;
+    --critbg:#FBECEE; --warnbg:#FBF3E6; --okbg:#EAF3EE; --infobg:#E7F2F4;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px 80px}
+  header.hero{background:linear-gradient(135deg,#1C3A5E 0%,#21426B 60%,#2E5688 100%);
+    color:#fff;padding:38px 0 30px;margin-bottom:34px;border-bottom:4px solid #2E7D8A}
+  header.hero .wrap{padding-bottom:0}
+  .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;color:#AFC0D4;font-weight:600;margin:0}
+  header.hero h1{margin:6px 0 4px;font-size:30px;font-weight:700}
+  header.hero .sub{color:#CdD8E6;color:#C9D6E5;font-size:15px;margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:18px;font-size:13px;color:#C9D6E5}
+  .meta b{color:#fff;font-weight:600}
+
+  /* score band */
+  .scoreband{display:grid;grid-template-columns:230px 1fr;gap:30px;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:26px 30px;margin-top:-58px;box-shadow:0 10px 30px rgba(28,58,94,.10)}
+  .gauge{position:relative;width:200px;height:200px;margin:0 auto}
+  .gauge svg{transform:rotate(-90deg)}
+  .gauge .num{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center}
+  .gauge .num .big{font-size:46px;font-weight:700;color:var(--navy);line-height:1}
+  .gauge .num .den{font-size:13px;color:var(--muted);margin-top:2px}
+  .verdict h2{margin:0 0 6px;font-size:21px;color:var(--navy)}
+  .verdict p{margin:0 0 14px;color:var(--muted);font-size:14.5px;max-width:680px}
+  .pills{display:flex;flex-wrap:wrap;gap:10px}
+  .pill{font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid}
+  .pill.ok{background:var(--okbg);color:var(--ok);border-color:#bcdcc8}
+  .pill.warn{background:var(--warnbg);color:var(--warn);border-color:#ecd9b3}
+  .pill.crit{background:var(--critbg);color:var(--crit);border-color:#eccace}
+
+  h2.section{font-size:20px;color:var(--navy);margin:42px 0 4px;
+    display:flex;align-items:center;gap:11px}
+  h2.section .n{display:inline-flex;align-items:center;justify-content:center;
+    width:30px;height:30px;border-radius:8px;background:var(--navy);color:#fff;
+    font-size:14px;font-weight:700;flex:none}
+  .lead{color:var(--muted);font-size:14.5px;margin:0 0 18px}
+
+  /* category scorecards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+  .scard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .scard .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .scard h3{margin:0;font-size:14.5px;color:var(--ink)}
+  .scard .bar{height:7px;border-radius:6px;background:#EDF0F4;overflow:hidden;margin:8px 0 6px}
+  .scard .bar i{display:block;height:100%;border-radius:6px}
+  .scard small{color:var(--muted);font-size:12.5px}
+  .grade{font-size:12px;font-weight:700;padding:3px 9px;border-radius:6px}
+  .g-a{background:var(--okbg);color:var(--ok)} .g-b{background:var(--infobg);color:var(--info)}
+  .g-c{background:var(--warnbg);color:var(--warn)} .g-d{background:var(--critbg);color:var(--crit)}
+
+  /* strengths */
+  .str{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ok);
+    border-radius:10px;padding:14px 18px;margin-bottom:12px;display:flex;gap:12px}
+  .str .ic{color:var(--ok);font-weight:700;font-size:18px;flex:none}
+  .str b{color:var(--ink)} .str span{color:var(--muted);font-size:14px}
+
+  /* issue cards */
+  .issue{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:0;margin-bottom:16px;overflow:hidden}
+  .issue .head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .issue .head .sev{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+    padding:4px 10px;border-radius:6px;flex:none}
+  .sev.crit{background:var(--critbg);color:var(--crit)}
+  .sev.warn{background:var(--warnbg);color:var(--warn)}
+  .sev.info{background:var(--infobg);color:var(--info)}
+  .issue .head h3{margin:0;font-size:15.5px;flex:1}
+  .issue .head .cat{font-size:12px;color:var(--muted)}
+  .issue .body{padding:14px 18px 16px}
+  .issue .body p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+  .issue .fix{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:12px 14px}
+  .issue .fix .lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--navy);margin:0 0 7px}
+  .issue .fix ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink)}
+  .issue .fix li{margin-bottom:5px}
+  code{font-family:'Cascadia Code',Consolas,monospace;background:#EEF2F7;color:#1C3A5E;
+    padding:1px 6px;border-radius:5px;font-size:12.5px}
+  .arrow{color:var(--ok);font-weight:700}
+
+  table.tbl{width:100%;border-collapse:collapse;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px;margin-top:6px}
+  table.tbl th{background:#F0F3F7;text-align:left;padding:11px 14px;color:var(--navy);font-size:12.5px;
+    text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--line)}
+  table.tbl td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.tbl tr:last-child td{border-bottom:none}
+  table.tbl tr:hover td{background:#FAFBFC}
+
+  /* priority */
+  .prio{counter-reset:p}
+  .prio .row{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:16px 18px;margin-bottom:12px;align-items:flex-start}
+  .prio .row::before{counter-increment:p;content:counter(p);flex:none;
+    width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#21426B,#2E5688);
+    color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}
+  .prio .row .c h3{margin:0 0 3px;font-size:15.5px;color:var(--ink)}
+  .prio .row .c p{margin:0;font-size:13.5px;color:var(--muted)}
+  .prio .row .imp{margin-left:auto;flex:none;text-align:right}
+  .prio .row .imp .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .prio .row .imp .v{font-size:13px;font-weight:700;color:var(--crit)}
+
+  .callout{background:var(--infobg);border:1px solid #bfe0e4;border-radius:12px;
+    padding:16px 20px;margin:18px 0;font-size:14px;color:#1d5b63}
+  .callout b{color:#13474d}
+  footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:12.5px;text-align:center}
+  @media(max-width:720px){.scoreband{grid-template-columns:1fr}.prio .row .imp{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Semantic Model Review · Chat With Your Data</p>
+    <h1>Copilot Readiness Assessment</h1>
+    <p class="sub">Power BI semantic model <b>autoclaims_sm</b> — auto-insurance claims analytics</p>
+    <div class="meta">
+      <span><b>Workspace</b> Amol_dev</span>
+      <span><b>Storage mode</b> Direct Lake</span>
+      <span><b>Tables</b> 8</span>
+      <span><b>Columns</b> 49</span>
+      <span><b>Measures</b> 10</span>
+      <span><b>Relationships</b> 6</span>
+      <span><b>Reviewed</b> 2026-06-09</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- SCORE BAND -->
+  <section class="scoreband">
+    <div class="gauge">
+      <svg width="200" height="200" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="84" fill="none" stroke="#EDF0F4" stroke-width="22"/>
+        <circle cx="100" cy="100" r="84" fill="none" stroke="#C08A3E" stroke-width="22"
+          stroke-linecap="round" stroke-dasharray="527.8"
+          stroke-dashoffset="237.5"/>
+      </svg>
+      <div class="num"><span class="big">55</span><span class="den">/ 100 · Moderate</span></div>
+    </div>
+    <div class="verdict">
+      <h2>Solid foundation, not yet conversational-ready</h2>
+      <p>The model has a clean star schema and a well-built measure layer with descriptions and
+      formatting — the hardest part to retrofit. But the metadata surface Copilot actually reads
+      (business-friendly names, column descriptions, real date types, synonyms, AI instructions)
+      is largely missing. Copilot will answer simple aggregate questions today, but will stumble
+      on time-based questions, technical field names, and any term that isn’t a literal match.</p>
+      <div class="pills">
+        <span class="pill ok">★ Star schema</span>
+        <span class="pill ok">★ Explicit measures + descriptions</span>
+        <span class="pill warn">⚠ snake_case naming</span>
+        <span class="pill warn">⚠ No column descriptions</span>
+        <span class="pill crit">✕ Dates stored as text</span>
+        <span class="pill crit">✕ No synonyms / AI instructions</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORY SCORECARDS -->
+  <h2 class="section"><span class="n">1</span>Overall Assessment by Category</h2>
+  <p class="lead">Each readiness dimension scored for its impact on Copilot “chat with your data” quality.</p>
+  <div class="grid">
+    <div class="scard">
+      <div class="top"><h3>Data Model Design</h3><span class="grade g-a">A−</span></div>
+      <div class="bar"><i style="width:88%;background:#3F7D5C"></i></div>
+      <small>Clean single-fact star, all dims Many→One, single-direction filters. No date dimension.</small>
+    </div>
+    <div class="scard">
+      <div class="top"><h3>Measure &amp; DAX Quality</h3><span class="grade g-b">B+</span></div>
+      <div class="bar"><i style="width:80%;background:#2E7D8A"></i></div>
+      <small>10 explicit measures, all described &amp; formatted. Missing time-intelligence (YTD/MoM/YoY).</small>
+    </div>
+    <div class="scard">
+      <div class="top"><h3>Naming &amp; Clarity</h3><span class="grade g-d">D</span></div>
+      <div class="bar"><i style="width:35%;background:#B4434E"></i></div>
+      <small>Tables/columns are snake_case with <code>_dim</code>/<code>_fact</code> suffixes. Measures are well named.</small>
+    </div>
+    <div class="scard">
+      <div class="top"><h3>Metadata Completeness</h3><span class="grade g-d">D</span></div>
+      <div class="bar"><i style="width:32%;background:#B4434E"></i></div>
+      <small>0 of 49 columns described. No table descriptions. No synonyms. Measures are the exception.</small>
+    </div>
+    <div class="scard">
+      <div class="top"><h3>NL Querying / Copilot Fit</h3><span class="grade g-c">C−</span></div>
+      <div class="bar"><i style="width:45%;background:#C08A3E"></i></div>
+      <small>No AI instructions, no AI data schema scoping, no default-label columns, exposed keys.</small>
+    </div>
+    <div class="scard">
+      <div class="top"><h3>Performance</h3><span class="grade g-b">B</span></div>
+      <div class="bar"><i style="width:72%;background:#2E7D8A"></i></div>
+      <small>Small Direct Lake model, no obvious bottlenecks. Text dates block efficient date logic.</small>
+    </div>
+    <div class="scard">
+      <div class="top"><h3>Security / Governance</h3><span class="grade g-c">C</span></div>
+      <div class="bar"><i style="width:50%;background:#C08A3E"></i></div>
+      <small>No RLS roles. Acceptable for open analytics; revisit if adjuster/region scoping is needed.</small>
+    </div>
+  </div>
+
+  <!-- STRENGTHS -->
+  <h2 class="section"><span class="n">2</span>Strengths — Already Well-Designed</h2>
+  <p class="lead">Keep these. They are the foundation Copilot depends on and the most expensive to add later.</p>
+  <div class="str"><span class="ic">✓</span><div><b>Textbook star schema.</b>
+    <span> One central <code>claims_fact</code> with six conformed dimensions (customer, policy, vehicle,
+    adjuster, repair shop, claim type). Flat, denormalized snowflakes are absent — Copilot can navigate joins predictably.</span></div></div>
+  <div class="str"><span class="ic">✓</span><div><b>All relationships are clean Many→One, single-direction.</b>
+    <span> Six active relationships with no bidirectional filtering or ambiguous paths, so Copilot won’t generate over-counted or circular results.</span></div></div>
+  <div class="str"><span class="ic">✓</span><div><b>Explicit measures with descriptions and format strings.</b>
+    <span> All 10 measures (<code>Total Claim Amount</code>, <code>Open Claim Rate</code>, <code>Average Closed Claim Amount</code>…)
+    are named in business English, carry descriptions, and format correctly (currency, <code>0.00%</code>). This is the single biggest Copilot win and it’s already done.</span></div></div>
+  <div class="str"><span class="ic">✓</span><div><b>Dedicated measure table.</b>
+    <span> Measures live in a separate <code>Claims Measures</code> table, keeping them discoverable and grouped rather than scattered across fact/dim tables.</span></div></div>
+  <div class="str"><span class="ic">✓</span><div><b>Sensible <code>summarizeBy</code> on most keys.</b>
+    <span> ID and code columns are mostly set to <em>Do not summarize</em>, preventing nonsensical sums of identifiers.</span></div></div>
+
+  <!-- ISSUES -->
+  <h2 class="section"><span class="n">3</span>Gaps &amp; Issues Identified</h2>
+  <p class="lead">Grouped by category and tagged by severity and editing path
+    (<b>MCP/TOM</b> = agent can apply on the live model · <b>PBIP</b> = requires project/Desktop edit).</p>
+
+  <div class="issue">
+    <div class="head"><span class="sev crit">Critical</span>
+      <h3>Date fields are stored as text — no usable Date dimension</h3>
+      <span class="cat">Data model · Performance</span></div>
+    <div class="body">
+      <p><code>Policy_Start_Date</code>, <code>Policy_End_Date</code>, <code>Policy_End_Date</code>,
+      <code>Claim_CloseDate</code> and <code>Date_of_Birth</code> are typed <code>String</code>.
+      Only <code>claims_fact[Claim_Date]</code> is a real date, and no table is <b>marked as a date table</b>.
+      Copilot cannot answer “claims last quarter”, “year-over-year payout”, “average days to close”,
+      or any relative-time question, because text dates can’t be filtered or compared chronologically.</p>
+      <div class="fix"><p class="lbl">Recommended fix · MCP/TOM + source</p>
+        <ul>
+          <li>Convert text date columns to <code>DateTime</code> (fix at the lakehouse/source so Direct Lake picks up the type).</li>
+          <li>Add a dedicated <b>Date</b> dimension table and relate it to <code>claims_fact[Claim_Date]</code>; <b>Mark as Date Table</b>.</li>
+          <li>Add a <code>Year &gt; Quarter &gt; Month &gt; Day</code> hierarchy so Copilot can drill and group by time.</li>
+        </ul></div>
+    </div>
+  </div>
+
+  <div class="issue">
+    <div class="head"><span class="sev crit">Critical</span>
+      <h3>Technical snake_case names on every table and column</h3>
+      <span class="cat">Naming &amp; clarity</span></div>
+    <div class="body">
+      <p>Copilot reads names literally. <code>claims_fact</code>, <code>adjuster_dim</code>,
+      <code>Claim_Amount</code>, <code>Network_Type</code>, <code>Avg_Repair_Days</code> are not how a
+      business user phrases a question. The <code>_dim</code>/<code>_fact</code> suffixes leak data-warehouse
+      jargon into the chat experience.</p>
+      <div class="fix"><p class="lbl">Recommended fix · MCP/TOM</p>
+        <ul>
+          <li>Tables: <code>claims_fact</code> <span class="arrow">→</span> <b>Claims</b>, <code>customer_dim</code> <span class="arrow">→</span> <b>Customer</b>, <code>repair_shop_dim</code> <span class="arrow">→</span> <b>Repair Shop</b>, <code>claimtype_dim</code> <span class="arrow">→</span> <b>Claim Type</b>, etc.</li>
+          <li>Columns: <code>Claim_Amount</code> <span class="arrow">→</span> <b>Claim Amount</b>, <code>Customer_Name</code> <span class="arrow">→</span> <b>Customer Name</b>, <code>Network_Type</code> <span class="arrow">→</span> <b>Network Type</b>, <code>Avg_Repair_Days</code> <span class="arrow">→</span> <b>Avg Repair Days</b>.</li>
+          <li>Rename the ambiguous <code>vehicle_dim[Value]</code> <span class="arrow">→</span> <b>Vehicle Value</b> and <code>vehicle_dim[Year]</code> <span class="arrow">→</span> <b>Model Year</b>.</li>
+        </ul></div>
+    </div>
+  </div>
+
+  <div class="issue">
+    <div class="head"><span class="sev crit">Critical</span>
+      <h3>No descriptions on any column (0 / 49)</h3>
+      <span class="cat">Metadata completeness</span></div>
+    <div class="body">
+      <p>Measures are described, but every column is bare. Descriptions are the context Copilot uses to
+      disambiguate similar fields and choose the right one. Two tables both expose <code>City</code> and
+      <code>State</code> (<code>customer_dim</code> and <code>repair_shop_dim</code>) — without descriptions Copilot
+      can’t tell “customer state” from “shop state”.</p>
+      <div class="fix"><p class="lbl">Recommended fix · MCP/TOM (front-load first 200 chars)</p>
+        <ul>
+          <li><code>customer_dim[State]</code> → “State where the policyholder resides. Use for customer geography, not repair-shop location.”</li>
+          <li><code>repair_shop_dim[State]</code> → “State where the repair shop operates. Use for vendor/network geography.”</li>
+          <li><code>claims_fact[Claim_Status]</code> → “Lifecycle status of the claim: Open or Closed.”</li>
+          <li><code>repair_shop_dim[Network_Type]</code> → “Whether the shop is In-Network or Out-of-Network for the insurer.”</li>
+        </ul></div>
+    </div>
+  </div>
+
+  <div class="issue">
+    <div class="head"><span class="sev warn">High</span>
+      <h3>No synonyms, AI instructions, or AI data schema configured</h3>
+      <span class="cat">Copilot readiness</span></div>
+    <div class="body">
+      <p>These three artifacts are exactly what turn a “reportable” model into a “conversational” one, and none
+      are present. Insurance vocabulary (payout, loss, policyholder, body shop, backlog) won’t map to fields,
+      and helper objects aren’t hidden from Copilot’s view.</p>
+      <div class="fix"><p class="lbl">Recommended fix · PBIP project / Desktop “Prep for AI”</p>
+        <ul>
+          <li><b>Synonyms</b>: “payout / loss / claim cost” → <code>Total Claim Amount</code>; “policyholder / insured” → <code>Customer Name</code>; “body shop / garage” → <code>Repair Shop</code>; “backlog” → <code>Open Claim Count</code>.</li>
+          <li><b>AI instructions</b>: define grain, polarity (“lower Open Claim Rate is better”), and routing (“for ‘average claim’ use <code>Average Claim Amount</code>, not raw <code>Claim Amount</code>”).</li>
+          <li><b>AI data schema</b>: expose business tables/measures only; exclude the <code>Dummy</code> column, raw keys, and the measure-holder plumbing.</li>
+        </ul></div>
+    </div>
+  </div>
+
+  <div class="issue">
+    <div class="head"><span class="sev warn">High</span>
+      <h3>Foreign keys, ID columns, and a <code>Dummy</code> column are exposed</h3>
+      <span class="cat">Copilot readiness · Usability</span></div>
+    <div class="body">
+      <p>All FK columns in <code>claims_fact</code> (<code>Policy_ID</code>, <code>Customer_ID</code>,
+      <code>Vehicle_ID</code>, <code>Adjuster_ID</code>, <code>Repair_Shop_ID</code>, <code>Claim_Type</code>)
+      and the dimension key columns are visible, plus a leftover <code>Claims Measures[Dummy]</code> column
+      that summarizes by Sum. These pollute the field list Copilot picks from and invite wrong selections.</p>
+      <div class="fix"><p class="lbl">Recommended fix · MCP/TOM</p>
+        <ul>
+          <li>Set <code>isHidden = true</code> on all surrogate-key and FK columns.</li>
+          <li>Hide <code>Claims Measures[Dummy]</code> (it exists only to host measures).</li>
+          <li>Set <code>claims_fact[Claim_ID]</code> <code>summarizeBy</code> from <b>Count</b> to <b>None</b> — counting belongs to the explicit <code>Claim Count</code> measure.</li>
+        </ul></div>
+    </div>
+  </div>
+
+  <div class="issue">
+    <div class="head"><span class="sev warn">High</span>
+      <h3>Dimensions have no default-label (name) column set</h3>
+      <span class="cat">Naming &amp; clarity · Copilot readiness</span></div>
+    <div class="body">
+      <p>No dimension declares its “name” column via <code>isDefaultLabel</code>. When a user says
+      “which adjuster handled the most claims”, Copilot should resolve to <code>Adjuster_Name</code>,
+      not <code>Adjuster_ID</code> — but nothing tells it which column is the human-readable label.</p>
+      <div class="fix"><p class="lbl">Recommended fix · MCP/TOM</p>
+        <ul>
+          <li>Set <code>isDefaultLabel = true</code> on <code>Customer Name</code>, <code>Adjuster Name</code>, <code>Shop Name</code>, <code>Claim Type</code>, and a vehicle label (e.g. Make + Model).</li>
+        </ul></div>
+    </div>
+  </div>
+
+  <div class="issue">
+    <div class="head"><span class="sev info">Medium</span>
+      <h3>No hierarchies for natural drill-down</h3>
+      <span class="cat">Data model · Usability</span></div>
+    <div class="body">
+      <p>Zero user hierarchies exist. Copilot and report users benefit from logical drill paths
+      (geography, time, vehicle).</p>
+      <div class="fix"><p class="lbl">Recommended fix · MCP/TOM</p>
+        <ul>
+          <li><b>Geography</b>: State → City on <code>Customer</code> and <code>Repair Shop</code>.</li>
+          <li><b>Time</b>: Year → Quarter → Month → Day on the new Date dimension.</li>
+          <li><b>Vehicle</b>: Make → Model → Model Year.</li>
+        </ul></div>
+    </div>
+  </div>
+
+  <div class="issue">
+    <div class="head"><span class="sev info">Medium</span>
+      <h3>Missing high-demand time-intelligence and ratio measures</h3>
+      <span class="cat">Measure &amp; DAX quality</span></div>
+    <div class="body">
+      <p>The measure layer covers totals, averages and open/closed mix well, but lacks the metrics users
+      most often ask Copilot for. (These depend on the Date dimension above.)</p>
+      <div class="fix"><p class="lbl">Recommended fix · MCP/TOM (after Date table)</p>
+        <ul>
+          <li><code>YTD Claim Amount</code>, <code>Claim Amount MoM %</code>, <code>Claim Amount YoY %</code>.</li>
+          <li><code>Average Days to Close</code> (needs real <code>Claim_Date</code> &amp; <code>Claim_CloseDate</code>).</li>
+          <li><code>Claims per Policy</code> / <code>Loss Ratio</code> (Total Claim Amount ÷ Coverage Limit) for underwriting questions.</li>
+        </ul></div>
+    </div>
+  </div>
+
+  <div class="issue">
+    <div class="head"><span class="sev info">Low</span>
+      <h3>No row-level security defined</h3>
+      <span class="cat">Security / governance</span></div>
+    <div class="body">
+      <p>No RLS roles exist. Fine for an open analytics audience, but worth noting before broad “chat”
+      rollout — Copilot honors RLS, so if adjusters should only see their own region/customers, add roles now.</p>
+      <div class="fix"><p class="lbl">Recommended fix · MCP/TOM (only if needed)</p>
+        <ul>
+          <li>Consider an RLS role filtering by <code>adjuster_dim[Region]</code> or customer territory if the model is shared across teams.</li>
+        </ul></div>
+    </div>
+  </div>
+
+  <!-- COPILOT OPTIMIZATION -->
+  <h2 class="section"><span class="n">4</span>Copilot-Specific Optimization Guidance</h2>
+  <p class="lead">The changes below most improve natural-language understanding and answer quality.</p>
+
+  <div class="callout"><b>Rule of thumb:</b> Copilot answers reliably only for things that exist as
+  named model objects with literal-matching metadata. If a concept must be reachable by chat, it needs a
+  business name, a description, and (where vocabulary varies) synonyms — instructions alone won’t rescue it.</div>
+
+  <h3 style="color:var(--navy);font-size:16px;margin:22px 0 6px">Suggested synonyms</h3>
+  <table class="tbl">
+    <tr><th>Model object</th><th>Synonyms to add</th></tr>
+    <tr><td><code>Total Claim Amount</code></td><td>claim cost, payout, total payout, loss amount, claims paid, dollars paid</td></tr>
+    <tr><td><code>Claim Count</code></td><td>number of claims, claim volume, how many claims, total claims</td></tr>
+    <tr><td><code>Open Claim Count</code> / <code>Open Claim Rate</code></td><td>backlog, pending claims, unresolved claims, % open</td></tr>
+    <tr><td><code>Customer (Customer Name)</code></td><td>policyholder, insured, client, member</td></tr>
+    <tr><td><code>Repair Shop (Shop Name)</code></td><td>body shop, garage, vendor, service center</td></tr>
+    <tr><td><code>Adjuster (Adjuster Name)</code></td><td>claims handler, examiner, assessor</td></tr>
+    <tr><td><code>Claim Type</code></td><td>line of business, coverage type, peril, loss type</td></tr>
+  </table>
+
+  <h3 style="color:var(--navy);font-size:16px;margin:24px 0 6px">Ambiguous / confusing fields to disambiguate</h3>
+  <table class="tbl">
+    <tr><th>Ambiguity</th><th>Why it confuses Copilot</th><th>Resolution</th></tr>
+    <tr><td><code>City</code> / <code>State</code> in two tables</td><td>“in California” could mean customer OR shop location</td><td>Distinct descriptions + names (Customer State vs Shop State); add an AI instruction to ask for clarification</td></tr>
+    <tr><td><code>vehicle_dim[Value]</code></td><td>“value” is vague — claim value? coverage?</td><td>Rename to <b>Vehicle Value</b>; describe as insured/market value of the vehicle</td></tr>
+    <tr><td><code>Claim_Amount</code> vs <code>Total Claim Amount</code></td><td>raw column vs measure both summable</td><td>Hide implicit use; instruction: “use the measure for any ‘claim amount’ question”</td></tr>
+    <tr><td><code>Claim_Type</code> (int) vs <code>Claim_Type_Name</code></td><td>numeric key surfaced alongside label</td><td>Hide the key; expose only <b>Claim Type</b> name as default label</td></tr>
+    <tr><td><code>Year</code> (vehicle model year)</td><td>Copilot may read it as calendar/reporting year</td><td>Rename to <b>Model Year</b>, <code>summarizeBy = None</code></td></tr>
+  </table>
+
+  <!-- PRIORITY -->
+  <h2 class="section"><span class="n">5</span>Priority Actions — Top 5 by Impact</h2>
+  <p class="lead">Do these in order. 1–4 are agent-applicable on the live model via MCP/TOM; 5 is a PBIP/Desktop task.</p>
+  <div class="prio">
+    <div class="row"><div class="c">
+      <h3>Add a Date dimension &amp; convert text dates to real dates</h3>
+      <p>Mark a date table and relate it to <code>Claim_Date</code>. Unlocks every time-based question (“last quarter”, “YoY”, “days to close”) — today these all fail.</p>
+    </div><div class="imp"><div class="k">Impact</div><div class="v">Very High</div></div></div>
+
+    <div class="row"><div class="c">
+      <h3>Rename all tables &amp; columns to business English</h3>
+      <p>Drop <code>_dim</code>/<code>_fact</code> and snake_case. This is the highest-leverage literal-match win and touches every Copilot answer.</p>
+    </div><div class="imp"><div class="k">Impact</div><div class="v">Very High</div></div></div>
+
+    <div class="row"><div class="c">
+      <h3>Describe every visible column &amp; set default-label columns</h3>
+      <p>Front-load 200-char descriptions; flag the name column of each dimension so Copilot resolves entities to readable labels, not IDs.</p>
+    </div><div class="imp"><div class="k">Impact</div><div class="v">High</div></div></div>
+
+    <div class="row"><div class="c">
+      <h3>Hide keys, FKs &amp; the <code>Dummy</code> column; fix <code>Claim_ID</code> summarization</h3>
+      <p>Shrinks the field surface Copilot chooses from, eliminating wrong-field and double-count answers.</p>
+    </div><div class="imp"><div class="k">Impact</div><div class="v">High</div></div></div>
+
+    <div class="row"><div class="c">
+      <h3>Configure synonyms, AI instructions &amp; AI data schema (PBIP)</h3>
+      <p>Map insurance vocabulary to fields, set metric-routing and polarity rules, and scope the schema to business objects only.</p>
+    </div><div class="imp"><div class="k">Impact</div><div class="v">High</div></div></div>
+  </div>
+
+  <div class="callout" style="margin-top:26px">
+    <b>Want me to apply these?</b> Items 1–4 can be executed directly against the live
+    <code>autoclaims_sm</code> model through the modeling tools (renames, descriptions, hidden flags,
+    summarization, date table, hierarchies, new measures). Item 5 (synonyms / AI instructions / AI schema)
+    requires editing the PBIP project or Power BI Desktop “Prep your data for AI” pane — I can prepare the
+    exact text and field selections for you to paste in.
+  </div>
+
+  <footer>
+    Generated 2026-06-09 · Model <b>autoclaims_sm</b> (Direct Lake, workspace Amol_dev) ·
+    Assessment reflects model metadata at review time. Re-test with representative natural-language
+    prompts in Copilot after applying changes and iterate from observed answers.
+  </footer>
+</div>
+</body>
+</html>

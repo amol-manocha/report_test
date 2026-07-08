@@ -1,0 +1,147 @@
+{
+  "name": "Claims360Modern-c9f39446.json",
+  "dataColors": [
+    "#4F7CF4",
+    "#7C6FE8",
+    "#2BB7C4",
+    "#F5923E",
+    "#22B07D",
+    "#F1556C",
+    "#8AB0F5",
+    "#A6AEC0"
+  ],
+  "good": "#22B07D",
+  "neutral": "#F5923E",
+  "bad": "#F1556C",
+  "background": "#FFFFFF",
+  "foreground": "#1E293B",
+  "tableAccent": "#4F7CF4",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#1E293B"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#334155"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#8A94A6"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 30,
+      "color": "#1E293B"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#ECEEF2"
+              }
+            },
+            "radius": 12
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#1E293B"
+              }
+            },
+            "position": "Outer",
+            "preset": "Custom",
+            "shadowSpread": 2,
+            "shadowBlur": 10,
+            "transparency": 92,
+            "angle": 90,
+            "shadowDistance": 2
+          }
+        ],
+        "*": [
+          {
+            "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif"
+          }
+        ],
+        "title": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "cardVisual": {
+      "*": {
+        "value": [
+          {
+            "fontSize": 30,
+            "fontFamily": "Segoe UI Semibold",
+            "fontColor": {
+              "solid": {
+                "color": "#1E293B"
+              }
+            }
+          }
+        ],
+        "label": [
+          {
+            "fontSize": 10,
+            "fontColor": {
+              "solid": {
+                "color": "#8A94A6"
+              }
+            }
+          }
+        ],
+        "accentBar": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#4F7CF4"
+              }
+            },
+            "position": "Left",
+            "width": 4
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F7F8FA"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

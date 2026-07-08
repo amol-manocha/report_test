@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Auto Claims — Executive Report (Preview)</title>
+<style>
+  :root{
+    --indigo:#27406B; --indigo2:#3E5A8A; --teal:#0D7E8C; --green:#2E8B6B;
+    --amber:#C7891B; --violet:#7C3AED; --sky:#3B82F6; --red:#C0392B; --slate:#64748B;
+    --bg:#EEF1F6; --card:#FFFFFF; --border:#E3E8F0; --ink:#1A2C4E; --muted:#6B7890;
+    --shadow:0 1px 2px rgba(16,32,64,.06),0 6px 18px rgba(16,32,64,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:1320px;margin:0 auto;padding:18px 22px 60px;}
+  /* header */
+  header.app{background:var(--card);border:1px solid var(--border);border-radius:14px;
+    box-shadow:var(--shadow);padding:18px 24px;display:flex;align-items:center;
+    justify-content:space-between;gap:20px;position:relative;overflow:hidden;}
+  header.app:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--indigo);}
+  .h-title{font-size:23px;font-weight:700;letter-spacing:-.2px;}
+  .h-sub{font-size:13px;color:var(--muted);font-style:italic;margin-top:3px;}
+  .h-meta{text-align:right;font-size:12px;color:var(--muted);line-height:1.5;}
+  .pill{display:inline-block;background:#EAF0FA;color:var(--indigo);font-weight:600;
+    font-size:11px;padding:3px 10px;border-radius:999px;border:1px solid #D4E0F3;margin-top:6px;}
+  /* tabs */
+  .tabs{display:flex;gap:8px;margin:18px 0 16px;}
+  .tab{background:var(--card);border:1px solid var(--border);border-radius:10px;
+    padding:10px 18px;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer;
+    box-shadow:var(--shadow);transition:.15s;user-select:none;}
+  .tab:hover{color:var(--indigo);}
+  .tab.active{background:var(--indigo);color:#fff;border-color:var(--indigo);}
+  .page{display:none}.page.active{display:block}
+  /* grid */
+  .row{display:grid;gap:16px;margin-bottom:16px;}
+  .kpis{grid-template-columns:repeat(5,1fr);}
+  .tiles{grid-template-columns:repeat(4,1fr);}
+  .two{grid-template-columns:1fr 1fr;}
+  .twoL{grid-template-columns:1.35fr 1fr;}
+  .twoR{grid-template-columns:1fr 1.4fr;}
+  @media(max-width:1080px){.kpis{grid-template-columns:repeat(2,1fr)}.tiles,.two,.twoL,.twoR{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;
+    box-shadow:var(--shadow);overflow:hidden;}
+  .card .cap{display:flex;align-items:center;gap:8px;background:var(--indigo);color:#fff;
+    font-size:12.5px;font-weight:600;padding:9px 14px;letter-spacing:.2px;}
+  .card .cap small{font-weight:400;opacity:.8;font-size:11px;}
+  .card .body{padding:14px 16px;}
+  /* kpi */
+  .kpi{padding:0;}
+  .kpi .cap{justify-content:center;text-align:center;}
+  .kpi .v{font-size:30px;font-weight:700;text-align:center;padding:18px 8px 6px;letter-spacing:-.5px;}
+  .kpi .d{text-align:center;font-size:11.5px;color:var(--muted);padding:0 10px 16px;}
+  .kpi .d b{font-weight:700;}
+  .up{color:var(--green)} .down{color:var(--red)} .warn{color:var(--amber)}
+  /* tile */
+  .tile .cap{background:var(--indigo2);}
+  .tile.alert .cap{background:var(--amber);}
+  .tile .v{font-size:27px;font-weight:700;text-align:center;padding:16px 8px 4px;}
+  .tile .d{text-align:center;font-size:11px;color:var(--muted);padding:0 10px 14px;}
+  /* chart */
+  .ch{width:100%;display:block}
+  .barrow{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:12.5px;}
+  .barrow .lab{width:120px;flex:none;color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .barrow .track{flex:1;background:#EEF2F8;border-radius:6px;height:18px;position:relative;overflow:hidden;}
+  .barrow .fill{height:100%;border-radius:6px;}
+  .barrow .val{width:74px;flex:none;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;}
+  /* table */
+  table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  th{text-align:left;color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;
+    letter-spacing:.4px;padding:8px 10px;border-bottom:2px solid var(--border);}
+  td{padding:9px 10px;border-bottom:1px solid #EEF2F8;font-variant-numeric:tabular-nums;}
+  td.name{font-weight:600;color:var(--ink);}
+  tr:hover td{background:#F8FAFD;}
+  .num{text-align:right;}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px;}
+  .legend span{display:flex;align-items:center;gap:6px;}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block;}
+  .foot{font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--border);
+    border-radius:12px;padding:12px 16px;box-shadow:var(--shadow);line-height:1.55;}
+  .foot b{color:var(--ink);}
+  .note{font-size:11.5px;color:var(--muted);margin:14px 2px 0;}
+  .insight{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;padding:8px 0;border-bottom:1px solid #EEF2F8;}
+  .insight:last-child{border-bottom:0}
+  .insight .ic{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none;}
+  .donutwrap{display:flex;align-items:center;gap:18px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app">
+    <div>
+      <div class="h-title">Auto Insurance Claims — Executive Report</div>
+      <div class="h-sub">Portfolio performance, exposure &amp; operational risk</div>
+      <span class="pill">PREVIEW MOCKUP · model: autoclaims_sm (Amol_dev)</span>
+    </div>
+    <div class="h-meta">
+      Report Refreshed : 6/30/2026<br/>
+      Source : autoclaims_sm semantic model<br/>
+      Period : Feb 2024 – Mar 2026
+    </div>
+  </header>
+
+  <div class="tabs">
+    <div class="tab active" data-p="p1">Executive Summary</div>
+    <div class="tab" data-p="p2">Risk &amp; Operations</div>
+  </div>
+
+  <!-- ===================== PAGE 1 ===================== -->
+  <section class="page active" id="p1">
+    <div class="row kpis" id="kpiRow"></div>
+
+    <div class="row twoL">
+      <div class="card">
+        <div class="cap">Claim Spend Over Time <small>· monthly total claim dollars</small></div>
+        <div class="body"><div id="trend"></div></div>
+      </div>
+      <div class="card">
+        <div class="cap">Claim Spend by Claim Type <small>· where cost concentrates</small></div>
+        <div class="body" id="typeBars"></div>
+      </div>
+    </div>
+
+    <div class="row twoR">
+      <div class="card">
+        <div class="cap">Claim Spend by State <small>· top 10 geographies</small></div>
+        <div class="body" id="stateBars"></div>
+      </div>
+      <div class="card">
+        <div class="cap">Average Claim Severity by Vehicle Type <small>· $ per claim</small></div>
+        <div class="body" id="vehBars"></div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <b>About this page:</b> A one-glance executive view of the claims book — total claim spend,
+      claim volume, the share of claims still open (exposure), average claim severity and how hard
+      policy coverage is being utilized. The trend tracks spend over time; the ranked bar shows where
+      cost concentrates by claim type; the state bar shows geographic concentration; and the vehicle
+      bar shows where severity runs highest.
+    </div>
+  </section>
+
+  <!-- ===================== PAGE 2 ===================== -->
+  <section class="page" id="p2">
+    <div class="row tiles" id="tileRow"></div>
+
+    <div class="row twoL">
+      <div class="card">
+        <div class="cap">Claim Status Mix <small>· portfolio composition</small></div>
+        <div class="body">
+          <div class="donutwrap">
+            <div id="donut"></div>
+            <div style="flex:1" id="donutLegend"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="cap">Open Backlog by Adjuster Region <small>· work-in-progress concentration</small></div>
+        <div class="body" id="regionBars"></div>
+      </div>
+    </div>
+
+    <div class="row twoR">
+      <div class="card">
+        <div class="cap">Slowest Repair Shops <small>· avg repair days — cycle-time bottlenecks</small></div>
+        <div class="body" id="shopBars"></div>
+      </div>
+      <div class="card">
+        <div class="cap">Top Customer Exposure <small>· largest claim relationships</small></div>
+        <div class="body" style="padding:6px 8px"><div id="custTable"></div></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="cap">Executive Insights <small>· auto-derived from the model</small></div>
+      <div class="body" id="insights"></div>
+    </div>
+
+    <div class="foot">
+      <b>About this page:</b> A risk &amp; operations workbench. The tiles size the open backlog,
+      how long unclosed claims have aged, average open exposure and coverage utilization. The status
+      mix shows portfolio composition; the region bar shows where open work concentrates; the
+      repair-shop bar surfaces cycle-time bottlenecks; and the table ranks customers by claim exposure.
+    </div>
+  </section>
+
+  <div class="note">
+    This is a static, self-contained design preview. All figures are pulled live from the
+    <b>autoclaims_sm</b> semantic model. The final deliverable will be a Power BI (.pbip) report,
+    live-connected to the model, with interactive cross-filtering, slicers and drill-through.
+  </div>
+</div>
+
+<script>
+const fmtUSD = v => '$'+(v>=1e6 ? (v/1e6).toFixed(2)+'M' : v>=1e3 ? (v/1e3).toFixed(1)+'K' : Math.round(v));
+const fmtNum = v => v.toLocaleString('en-US');
+const COL = {indigo:'#27406B',indigo2:'#3E5A8A',teal:'#0D7E8C',green:'#2E8B6B',amber:'#C7891B',
+  violet:'#7C3AED',sky:'#3B82F6',red:'#C0392B',slate:'#64748B'};
+
+/* ---------- DATA (live from autoclaims_sm) ---------- */
+const KPI = [
+  {cap:'Total Claim Spend', v:fmtUSD(38374850), d:'<b>2,020</b> claims · avg <b>$19.0K</b>'},
+  {cap:'Claim Count',       v:'2,020',          d:'1,427 closed · 357 open · 236 review'},
+  {cap:'Open Claim Rate',   v:'17.7%',          d:'<span class="warn">357 open</span> of 2,020 claims', cls:'warn'},
+  {cap:'Avg Claim Severity',v:fmtUSD(18997),    d:'mean cost per claim'},
+  {cap:'Coverage Utilization',v:'137.8%',       d:'<span class="warn">claims vs. modeled limit</span>', cls:'warn'},
+];
+const TILES = [
+  {cap:'Open Claim Backlog', v:'593', d:'Open + Under Review (WIP)', alert:true},
+  {cap:'Avg Days Open',      v:'277', d:'mean age of unclosed claims', alert:true},
+  {cap:'Avg Open Exposure',  v:fmtUSD(19110), d:'mean $ per open claim'},
+  {cap:'Closed Claims',      v:'1,427', d:'70.6% of all claims'},
+];
+const TREND = [ // 2025-01 .. 2026-03 (months with material volume)
+  ['Jan 25',3360950],['Feb 25',2554700],['Mar 25',2252550],['Apr 25',2012700],
+  ['May 25',2031900],['Jun 25',2418000],['Jul 25',2733750],['Aug 25',2133350],
+  ['Sep 25',2365550],['Oct 25',2510050],['Nov 25',2640200],['Dec 25',3198800],
+  ['Jan 26',3086200],['Feb 26',2599350],['Mar 26',2355900],
+];
+const TYPES = [ // name, spend, count, color
+  ['Liability',16203000,315,COL.indigo],
+  ['Collision',12606950,699,COL.teal],
+  ['Theft',5305700,195,COL.violet],
+  ['Weather',2981950,235,COL.sky],
+  ['Vandalism',746950,180,COL.amber],
+  ['Glass Damage',530300,396,COL.green],
+];
+const STATES = [['CA',3956850],['TX',3477950],['MO',2897100],['NY',2766800],['FL',2189300],
+  ['OH',1888600],['NC',1839950],['AZ',1641100],['TN',1484150],['WI',1347250]];
+const VEH = [['Truck',22093],['Wagon',21544],['Sedan',19640],['SUV',18151],['Coupe',17438]];
+const STATUS = [['Closed',1427,COL.green],['Open',357,COL.amber],['Under Review',236,COL.slate]];
+const REGION = [['South',180],['Northeast',161],['West',133],['Midwest',119]]; // backlog
+const SHOPS = [['Bluestone Repair',11],['Cascade Collision Center',11],['Cornerstone Collision',10],
+  ['Beacon Auto Works',9],['Metro Precision Auto',9],['Harborside Body Shop',9],
+  ['Lakefront Vehicle Works',8],['Pacific Coast Body Shop',7]];
+const CUST = [['Henry Kim',503650,3],['Abigail Young',481650,4],['Bella Smith',450950,3],
+  ['Cora Ortiz',429450,3],['Asher Stewart',428550,1],['Ava Brown',417250,3]];
+const INSIGHTS = [
+  [COL.indigo,'<b>Liability is the cost driver:</b> $16.2M from just 315 claims — the highest severity line. It outspends Collision ($12.6M) despite less than half the volume.'],
+  [COL.teal,'<b>Collision is the volume driver:</b> 699 claims (35% of all claims) at $12.6M. Frequency, not severity, makes it the second-largest cost pool.'],
+  [COL.green,'<b>Glass Damage is high-frequency, low-cost:</b> 396 claims but only $0.53M — fast-cycle, low-severity work that should clear quickly.'],
+  [COL.amber,'<b>Backlog is aging:</b> 593 open/under-review claims average 277 days open. The South &amp; Northeast hold 58% of the open work.'],
+  [COL.violet,'<b>Geographic concentration:</b> CA + TX + MO + NY = $13.1M (34% of spend) — the four states to prioritize for loss control.'],
+];
+
+/* ---------- RENDERERS ---------- */
+function kpiCards(){
+  document.getElementById('kpiRow').innerHTML = KPI.map(k=>`
+    <div class="card kpi">
+      <div class="cap">${k.cap}</div>
+      <div class="v ${k.cls||''}">${k.v}</div>
+      <div class="d">${k.d}</div>
+    </div>`).join('');
+}
+function tileCards(){
+  document.getElementById('tileRow').innerHTML = TILES.map(t=>`
+    <div class="card tile ${t.alert?'alert':''}">
+      <div class="cap">${t.cap}</div>
+      <div class="v">${t.v}</div>
+      <div class="d">${t.d}</div>
+    </div>`).join('');
+}
+function hbars(el, rows, opts){
+  const max = Math.max(...rows.map(r=>r.val));
+  document.getElementById(el).innerHTML = rows.map(r=>`
+    <div class="barrow">
+      <div class="lab" title="${r.lab}">${r.lab}</div>
+      <div class="track"><div class="fill" style="width:${(r.val/max*100).toFixed(1)}%;background:${r.color||COL.indigo}"></div></div>
+      <div class="val">${opts.fmt(r.val)}</div>
+    </div>`).join('') + (opts.legend||'');
+}
+function trendChart(){
+  const W=620,H=240,padL=46,padR=14,padT=14,padB=28;
+  const data=TREND, max=Math.max(...data.map(d=>d[1])), min=0;
+  const iw=W-padL-padR, ih=H-padT-padB;
+  const x=i=>padL+(i/(data.length-1))*iw;
+  const y=v=>padT+ih-((v-min)/(max-min))*ih;
+  let area=`M ${x(0)} ${y(0)}`, line='';
+  data.forEach((d,i)=>{ area+=` L ${x(i)} ${y(d[1])}`; line+=(i?' L':'M')+` ${x(i)} ${y(d[1])}`;});
+  area+=` L ${x(data.length-1)} ${y(0)} Z`;
+  let grid='', ticks=[0,1e6,2e6,3e6,4e6];
+  ticks.forEach(t=>{ if(t<=max){const yy=y(t);
+    grid+=`<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="#EEF2F8"/>
+    <text x="${padL-6}" y="${yy+4}" text-anchor="end" font-size="10" fill="#9AA6B8">${'$'+(t/1e6).toFixed(0)+'M'}</text>`;}});
+  let xlab='';
+  data.forEach((d,i)=>{ if(i%3===0||i===data.length-1) xlab+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="9.5" fill="#9AA6B8">${d[0]}</text>`;});
+  let dots=data.map((d,i)=>`<circle cx="${x(i)}" cy="${y(d[1])}" r="2.6" fill="${COL.indigo}"/>`).join('');
+  document.getElementById('trend').innerHTML=`
+    <svg class="ch" viewBox="0 0 ${W} ${H}">
+      <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${COL.indigo}" stop-opacity=".28"/>
+        <stop offset="1" stop-color="${COL.indigo}" stop-opacity="0"/></linearGradient></defs>
+      ${grid}
+      <path d="${area}" fill="url(#g1)"/>
+      <path d="${line}" fill="none" stroke="${COL.indigo}" stroke-width="2.5"/>
+      ${dots}${xlab}
+    </svg>`;
+}
+function donutChart(){
+  const total=STATUS.reduce((s,d)=>s+d[1],0);
+  const R=66,r=42,cx=80,cy=80; let a0=-Math.PI/2, paths='';
+  STATUS.forEach(d=>{ const ang=d[1]/total*2*Math.PI, a1=a0+ang;
+    const lg=ang>Math.PI?1:0;
+    const p=(rad,a)=>[cx+rad*Math.cos(a),cy+rad*Math.sin(a)];
+    const [x0,y0]=p(R,a0),[x1,y1]=p(R,a1),[x2,y2]=p(r,a1),[x3,y3]=p(r,a0);
+    paths+=`<path d="M ${x0} ${y0} A ${R} ${R} 0 ${lg} 1 ${x1} ${y1} L ${x2} ${y2} A ${r} ${r} 0 ${lg} 0 ${x3} ${y3} Z" fill="${d[2]}"/>`;
+    a0=a1;});
+  document.getElementById('donut').innerHTML=`
+    <svg width="160" height="160" viewBox="0 0 160 160">${paths}
+      <text x="80" y="74" text-anchor="middle" font-size="13" fill="#6B7890">Total</text>
+      <text x="80" y="96" text-anchor="middle" font-size="22" font-weight="700" fill="#1A2C4E">2,020</text>
+    </svg>`;
+  document.getElementById('donutLegend').innerHTML=STATUS.map(d=>`
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 4px;border-bottom:1px solid #EEF2F8">
+      <span style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px">
+        <span class="dot" style="background:${d[2]}"></span>${d[0]}</span>
+      <span style="color:#6B7890;font-size:12.5px">${fmtNum(d[1])} · ${(d[1]/total*100).toFixed(1)}%</span>
+    </div>`).join('');
+}
+function custTable(){
+  document.getElementById('custTable').innerHTML=`
+    <table><thead><tr><th>Customer</th><th class="num">Claim Spend</th><th class="num">Open</th></tr></thead>
+    <tbody>${CUST.map(c=>`<tr><td class="name">${c[0]}</td>
+      <td class="num">${fmtUSD(c[1])}</td>
+      <td class="num">${c[2]?`<span class="warn">${c[2]}</span>`:'0'}</td></tr>`).join('')}
+    </tbody></table>`;
+}
+function insights(){
+  document.getElementById('insights').innerHTML=INSIGHTS.map(i=>`
+    <div class="insight"><span class="ic" style="background:${i[0]}"></span><div>${i[1]}</div></div>`).join('');
+}
+
+/* ---------- INIT ---------- */
+kpiCards(); tileCards(); trendChart(); donutChart(); custTable(); insights();
+hbars('typeBars', TYPES.map(t=>({lab:t[0],val:t[1],color:t[3]})), {fmt:fmtUSD,
+  legend:'<div class="legend"><span><span class="dot" style="background:'+COL.indigo+'"></span>spend ($)</span></div>'});
+hbars('stateBars', STATES.map(s=>({lab:s[0],val:s[1],color:COL.teal})), {fmt:fmtUSD});
+hbars('vehBars', VEH.map(v=>({lab:v[0],val:v[1],color:COL.violet})), {fmt:fmtUSD});
+hbars('regionBars', REGION.map(r=>({lab:r[0],val:r[1],color:COL.amber})), {fmt:fmtNum});
+hbars('shopBars', SHOPS.map(s=>({lab:s[0],val:s[1],color:COL.red})), {fmt:v=>v+' days'});
+
+/* tabs */
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.p).classList.add('active');
+}));
+</script>
+</body>
+</html>

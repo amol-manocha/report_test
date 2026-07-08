@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Auto Claims — Executive Intelligence (Reimagined)</title>
+<style>
+  :root{
+    --bg:#F5F7FB; --bg2:#EEF2F9; --card:#FFFFFF; --ink:#0E1A2B; --ink2:#27364B; --muted:#6B7A90;
+    --line:#E6EBF3; --line2:#EFF3F9;
+    --indigo:#4338CA; --blue:#2563EB; --sky:#38BDF8; --teal:#0E9F9A; --green:#16A34A;
+    --amber:#E08A00; --orange:#F97316; --rose:#E11D48; --violet:#7C3AED; --slate:#64748B;
+    --grad:linear-gradient(135deg,#4338CA 0%,#6D28D9 50%,#2563EB 100%);
+    --shadow:0 1px 2px rgba(14,26,43,.04),0 8px 24px rgba(14,26,43,.07);
+    --shadowLg:0 2px 6px rgba(14,26,43,.06),0 18px 48px rgba(14,26,43,.12);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:
+    radial-gradient(1200px 600px at 80% -10%,#E9ECFB 0%,rgba(233,236,251,0) 60%),
+    radial-gradient(1000px 500px at -10% 10%,#E6F6F5 0%,rgba(230,246,245,0) 55%),
+    var(--bg);
+    color:var(--ink);font-family:'Segoe UI',system-ui,-apple-system,Inter,Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1340px;margin:0 auto;padding:20px 22px 70px;}
+  .cap{font-size:10.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--muted);}
+  .tnum{font-variant-numeric:tabular-nums;}
+  /* header */
+  header.app{display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:6px 4px 2px;margin-bottom:18px;}
+  .brand{display:flex;align-items:center;gap:14px;}
+  .logo{width:46px;height:46px;border-radius:13px;background:var(--grad);box-shadow:var(--shadow);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:19px;
+    letter-spacing:-.5px;}
+  .h-title{font-size:22px;font-weight:800;letter-spacing:-.4px;}
+  .h-sub{font-size:12.5px;color:var(--muted);margin-top:1px;}
+  .h-meta{display:flex;gap:10px;align-items:center;}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;
+    font-size:11.5px;color:var(--ink2);box-shadow:var(--shadow);font-weight:600;}
+  .chip b{color:var(--indigo)}
+  .live{display:inline-flex;align-items:center;gap:6px}
+  .live i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(22,163,74,.16);}
+  /* tabs */
+  .tabs{display:inline-flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:5px;box-shadow:var(--shadow);margin-bottom:18px;}
+  .tab{padding:9px 20px;border-radius:10px;font-size:13px;font-weight:700;color:var(--muted);
+    cursor:pointer;transition:.15s;user-select:none;}
+  .tab:hover{color:var(--indigo)}
+  .tab.active{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(67,56,202,.28);}
+  .page{display:none;animation:fade .35s ease}.page.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  /* grid */
+  .grid{display:grid;gap:16px;margin-bottom:16px;}
+  .g5{grid-template-columns:repeat(5,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  .g64{grid-template-columns:1.62fr 1fr} .g46{grid-template-columns:1fr 1.5fr}
+  .g73{grid-template-columns:2fr 1fr} .full{grid-template-columns:1fr}
+  @media(max-width:1060px){.g5,.g4,.g64,.g46,.g73{grid-template-columns:1fr}}
+  /* card */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);transition:.2s;}
+  .card:hover{box-shadow:var(--shadowLg);transform:translateY(-1px)}
+  .card .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+    padding:15px 18px 0;}
+  .card .hd h3{margin:0;font-size:14.5px;font-weight:750;letter-spacing:-.2px;}
+  .card .hd p{margin:3px 0 0;font-size:11.5px;color:var(--muted);}
+  .card .bd{padding:12px 18px 18px;}
+  .tag{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:4px 9px;border-radius:8px;}
+  /* KPI tile */
+  .kpi{position:relative;overflow:hidden;}
+  .kpi .top{display:flex;align-items:center;justify-content:space-between;padding:15px 16px 0}
+  .kpi .val{font-size:27px;font-weight:800;letter-spacing:-.8px;padding:6px 16px 0}
+  .kpi .sub{font-size:11.5px;color:var(--muted);padding:2px 16px 0}
+  .kpi .spark{padding:8px 6px 0}
+  .delta{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:800;
+    padding:3px 8px;border-radius:999px}
+  .d-up{color:#0a7d4d;background:#E3F6EC}.d-dn{color:#b4143a;background:#FCE4EA}
+  .d-fl{color:var(--muted);background:#EEF2F8}
+  .ico{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    font-size:15px;color:#fff;}
+  /* stat tile (page2) */
+  .stat .val{font-size:30px;font-weight:800;letter-spacing:-.8px}
+  /* legend / misc */
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:6px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:11px;height:11px;border-radius:4px;display:inline-block}
+  .insight{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--line)}
+  .insight:last-child{border-bottom:0}
+  .insight .b{width:30px;height:30px;border-radius:9px;flex:none;display:flex;align-items:center;
+    justify-content:center;font-size:14px;color:#fff}
+  .insight .t{font-size:12.5px;line-height:1.5;color:var(--ink2)}
+  .insight .t b{color:var(--ink)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);color:var(--muted);
+    font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  td{padding:10px;border-bottom:1px solid var(--line2);}
+  td.nm{font-weight:700}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  .footnote{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.55}
+  .ch{display:block;width:100%;overflow:visible}
+  .pill{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#EEF2FB;color:var(--indigo)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app">
+    <div class="brand">
+      <div class="logo">N</div>
+      <div>
+        <div class="h-title">Auto Claims — Executive Intelligence</div>
+        <div class="h-sub">Underwriting performance · loss concentration · operational risk</div>
+      </div>
+    </div>
+    <div class="h-meta">
+      <span class="chip live"><i></i> live · <b>autoclaims_sm</b></span>
+      <span class="chip">Refreshed 6/30/2026</span>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <div class="tab active" data-p="p1">Portfolio Performance</div>
+    <div class="tab" data-p="p2">Risk &amp; Operations</div>
+  </div>
+
+  <!-- ============ PAGE 1 ============ -->
+  <section class="page active" id="p1">
+    <div class="grid g5" id="kpiRow"></div>
+
+    <div class="grid g64">
+      <div class="card">
+        <div class="hd">
+          <div><h3>Frequency &times; Severity Matrix</h3>
+            <p>Every claim type plotted by volume, average severity &amp; total spend (bubble size)</p></div>
+          <span class="tag" style="background:#EEF2FB;color:var(--indigo)">Actuarial view</span>
+        </div>
+        <div class="bd"><div id="matrix"></div>
+          <div class="legend">
+            <span><span class="sw" style="background:var(--rose)"></span>Severity-driven</span>
+            <span><span class="sw" style="background:var(--blue)"></span>Frequency-driven</span>
+            <span><span class="sw" style="background:var(--slate)"></span>Nuisance / low-impact</span>
+            <span>· bubble = total spend</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hd"><div><h3>Coverage Utilization</h3>
+          <p>Claims paid vs. modeled coverage limit</p></div></div>
+        <div class="bd"><div id="gauge"></div>
+          <div id="gaugeStats"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g64">
+      <div class="card">
+        <div class="hd"><div><h3>Claim Spend Trajectory</h3>
+          <p>Monthly paid losses with 3-month moving average</p></div>
+          <span class="pill" id="trendDelta"></span></div>
+        <div class="bd"><div id="trend"></div></div>
+      </div>
+      <div class="card">
+        <div class="hd"><div><h3>Geographic Loss Concentration</h3>
+          <p>Share of total spend by state — area &prop; dollars</p></div></div>
+        <div class="bd"><div id="treemap"></div></div>
+      </div>
+    </div>
+
+    <div class="card"><div class="bd footnote">
+      <b style="color:var(--ink)">Reading this page —</b> The matrix is the lens: <b style="color:var(--rose)">Liability</b>
+      sits top-left (rare but ~$51K/claim) while <b style="color:var(--blue)">Collision</b> sits bottom-right
+      (high-frequency, mid-severity). Bubble size shows where the dollars actually pool. The gauge flags
+      systemic under-insurance; the treemap shows four states carry a third of all loss.
+    </div></div>
+  </section>
+
+  <!-- ============ PAGE 2 ============ -->
+  <section class="page" id="p2">
+    <div class="grid g4" id="statRow"></div>
+
+    <div class="grid g64">
+      <div class="card">
+        <div class="hd"><div><h3>Backlog Aging Ladder</h3>
+          <p>Unclosed claims (Open + Under Review) by age band</p></div>
+          <span class="tag" style="background:#FDECEC;color:var(--rose)">Leakage risk</span></div>
+        <div class="bd"><div id="aging"></div></div>
+      </div>
+      <div class="card">
+        <div class="hd"><div><h3>Claim Lifecycle</h3>
+          <p>Portfolio composition by status</p></div></div>
+        <div class="bd"><div id="flow"></div></div>
+      </div>
+    </div>
+
+    <div class="grid g64">
+      <div class="card">
+        <div class="hd"><div><h3>Repair Network — Cycle Time vs. Volume</h3>
+          <p>Each shop by claims handled &amp; avg repair days (bubble = spend)</p></div>
+          <span class="tag" style="background:#EFFaf3;color:var(--green)">Vendor performance</span></div>
+        <div class="bd"><div id="scatter"></div>
+          <div class="legend">
+            <span><span class="sw" style="background:var(--rose)"></span>Slow (&ge;9 days)</span>
+            <span><span class="sw" style="background:var(--green)"></span>Fast (&le;5 days)</span>
+            <span><span class="sw" style="background:var(--slate)"></span>Network avg</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hd"><div><h3>Regional Risk Heat</h3>
+          <p>Open work &amp; aging by adjuster region</p></div></div>
+        <div class="bd"><div id="heat"></div></div>
+      </div>
+    </div>
+
+    <div class="grid g73">
+      <div class="card">
+        <div class="hd"><div><h3>Top Customer Exposure</h3>
+          <p>Largest claim relationships by paid loss</p></div></div>
+        <div class="bd" style="padding-top:4px"><div id="custTable"></div></div>
+      </div>
+      <div class="card">
+        <div class="hd"><div><h3>Executive Insights</h3>
+          <p>Auto-derived signals</p></div></div>
+        <div class="bd" id="insights"></div>
+      </div>
+    </div>
+
+    <div class="card"><div class="bd footnote">
+      <b style="color:var(--ink)">Reading this page —</b> The aging ladder is the alarm: <b>100% of the
+      593-claim backlog is already past 90 days</b> and 181 claims have aged beyond a year. The scatter
+      isolates two slow vendors running 2–3× the network's fast shops at comparable volume, and the heat
+      grid shows the South carries both the most open work and the oldest claims.
+    </div></div>
+  </section>
+
+  <p class="footnote" style="text-align:center;margin-top:18px">
+    Self-contained design preview · all figures live from the <b>autoclaims_sm</b> semantic model ·
+    final deliverable is an interactive Power BI (.pbip) report live-connected to the model.
+  </p>
+</div>
+
+<script>
+/* ---------------- helpers ---------------- */
+const $=id=>document.getElementById(id);
+const fUSD=v=>'$'+(v>=1e6?(v/1e6).toFixed(2)+'M':v>=1e3?(v/1e3).toFixed(0)+'K':Math.round(v));
+const fUSDk=v=>'$'+(v>=1e3?(v/1e3).toFixed(1)+'K':Math.round(v));
+const fNum=v=>v.toLocaleString('en-US');
+const C={indigo:'#4338CA',blue:'#2563EB',sky:'#38BDF8',teal:'#0E9F9A',green:'#16A34A',
+  amber:'#E08A00',orange:'#F97316',rose:'#E11D48',violet:'#7C3AED',slate:'#64748B',ink:'#0E1A2B',muted:'#6B7A90'};
+function lerp(a,b,t){const ca=[parseInt(a.slice(1,3),16),parseInt(a.slice(3,5),16),parseInt(a.slice(5,7),16)];
+  const cb=[parseInt(b.slice(1,3),16),parseInt(b.slice(3,5),16),parseInt(b.slice(5,7),16)];
+  return '#'+ca.map((v,i)=>Math.round(v+(cb[i]-v)*t).toString(16).padStart(2,'0')).join('');}
+const ns='http://www.w3.org/2000/svg';
+function svg(w,h){const s=document.createElementNS(ns,'svg');s.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  s.setAttribute('class','ch');s.setAttribute('preserveAspectRatio','xMidYMid meet');return s;}
+function el(t,a,p){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function txt(x,y,s,a,p){const t=el('text',{x,y,...a},p);t.textContent=s;return t;}
+
+/* ---------------- data (live: autoclaims_sm) ---------------- */
+const MSPEND=[3360950,2554700,2252550,2012700,2031900,2418000,2733750,2133350,2365550,2510050,2640200,3198800,3086200,2599350,2355900];
+const MCOUNT=[169,148,122,96,114,119,157,120,121,127,123,158,159,139,128];
+const MLAB=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
+const MSEV=MSPEND.map((s,i)=>s/MCOUNT[i]);
+const TYPES=[ // name, count, avgSev, spend, klass
+  {n:'Liability',c:315,s:51438,sp:16203000,k:'sev'},
+  {n:'Collision',c:699,s:18036,sp:12606950,k:'freq'},
+  {n:'Theft',c:195,s:27209,sp:5305700,k:'sev'},
+  {n:'Weather',c:235,s:12689,sp:2981950,k:'freq'},
+  {n:'Vandalism',c:180,s:4150,sp:746950,k:'nui'},
+  {n:'Glass Damage',c:396,s:1339,sp:530300,k:'nui'},
+];
+const STATES=[['CA',3956850],['TX',3477950],['MO',2897100],['NY',2766800],['FL',2189300],
+  ['OH',1888600],['NC',1839950],['AZ',1641100],['TN',1484150],['WI',1347250]];
+const AGING=[['0–90 days',0,0],['91–180 days',245,20063],['181–365 days',167,17037],['365+ days',181,18768]];
+const STATUS=[['Closed',1427,C.green],['Under Review',236,C.amber],['Open',357,C.rose]];
+const REGION=[['South',109,180,284,11360900],['Northeast',99,161,271,10883000],
+  ['West',81,133,278,8260350],['Midwest',68,119,275,7870600]];
+const SHOPS=[['Atlas Collision',62,5,1168350],['Alpine Auto Works',62,7,1020050],['Desert Auto Restore',62,6,957350],
+  ['Cascade Collision Center',64,11,909900],['Bayview Repair Center',64,6,992050],['Peachtree Auto Claims',63,6,1267500],
+  ['Sterling Collision',62,4,1013550],['Cornerstone Collision',69,10,1544200],['Granite Auto Works',79,4,1396100],
+  ['Trident Auto Works',70,4,1103700],['Pinnacle Paint & Body',78,6,1214600],['Pacific Coast Body Shop',71,7,942500]];
+const CUST=[['Henry Kim',503650,3],['Abigail Young',481650,4],['Bella Smith',450950,3],
+  ['Cora Ortiz',429450,3],['Asher Stewart',428550,1],['Ava Brown',417250,3]];
+
+/* ---------------- KPI tiles with sparklines ---------------- */
+function spark(series,color,w=150,h=40){
+  const s=svg(w,h);const mn=Math.min(...series),mx=Math.max(...series);
+  const x=i=>4+i/(series.length-1)*(w-8), y=v=>h-4-((v-mn)/((mx-mn)||1))*(h-10);
+  let d='',a='';series.forEach((v,i)=>{d+=(i?'L':'M')+x(i)+' '+y(v)+' ';});
+  a=`M${x(0)} ${h} `+series.map((v,i)=>'L'+x(i)+' '+y(v)).join(' ')+` L${x(series.length-1)} ${h} Z`;
+  const gid='sg'+Math.random().toString(36).slice(2,7);
+  const def=el('defs',{},s);const lg=el('linearGradient',{id:gid,x1:0,y1:0,x2:0,y2:1},def);
+  el('stop',{offset:0,'stop-color':color,'stop-opacity':.28},lg);el('stop',{offset:1,'stop-color':color,'stop-opacity':0},lg);
+  el('path',{d:a,fill:`url(#${gid})`},s);
+  el('path',{d,fill:'none',stroke:color,'stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'},s);
+  el('circle',{cx:x(series.length-1),cy:y(series[series.length-1]),r:3,fill:color},s);
+  return s;
+}
+function deltaChip(series){const a=series[series.length-1],b=series[series.length-2];
+  const p=(a-b)/b*100;const cls=p>0.3?'d-up':p<-0.3?'d-dn':'d-fl';const ar=p>0.3?'▲':p<-0.3?'▼':'▬';
+  return `<span class="delta ${cls}">${ar} ${Math.abs(p).toFixed(1)}%</span>`;}
+const KPIS=[
+  {ic:'$',col:C.indigo,val:fUSD(38374850),sub:'cumulative paid losses',series:MSPEND,scol:C.indigo,delta:true},
+  {ic:'#',col:C.blue,val:'2,020',sub:'claims · 1,427 closed',series:MCOUNT,scol:C.blue,delta:true},
+  {ic:'⌀',col:C.teal,val:fUSDk(18997),sub:'average severity',series:MSEV,scol:C.teal,delta:true},
+  {ic:'◷',col:C.amber,val:'17.7%',sub:'open claim rate',ring:0.177,ringcol:C.amber},
+  {ic:'⚠',col:C.rose,val:'137.8%',sub:'coverage utilization',ring:0.689,ringcol:C.rose,ringnote:'of 200%'},
+];
+function ringMini(frac,color){const s=svg(56,56);const cx=28,cy=28,r=20;const cir=2*Math.PI*r;
+  el('circle',{cx,cy,r,fill:'none',stroke:'#EEF2F8','stroke-width':6},s);
+  el('circle',{cx,cy,r,fill:'none',stroke:color,'stroke-width':6,'stroke-linecap':'round',
+    'stroke-dasharray':`${cir*Math.min(frac,1)} ${cir}`,transform:`rotate(-90 ${cx} ${cy})`},s);
+  return s;}
+function kpiRow(){
+  $('kpiRow').innerHTML='';
+  KPIS.forEach(k=>{
+    const d=document.createElement('div');d.className='card kpi';
+    d.innerHTML=`<div class="top"><span class="cap">${k.sub}</span>
+      <span class="ico" style="background:${k.col}">${k.ic}</span></div>
+      <div class="val">${k.val}</div>
+      <div class="sub">${k.delta?deltaChip(k.series)+' vs last month':(k.ringnote||'')}</div>
+      <div class="spark"></div>`;
+    const slot=d.querySelector('.spark');
+    if(k.series) slot.appendChild(spark(k.series,k.scol,'100%'===0?150:260,40));
+    else { slot.style.padding='4px 16px 6px'; slot.appendChild(ringMini(k.ring,k.ringcol)); }
+    $('kpiRow').appendChild(d);
+  });
+}
+
+/* ---------------- frequency × severity matrix ---------------- */
+function matrix(){
+  const W=620,H=320,pl=58,pr=20,pt=18,pb=42,iw=W-pl-pr,ih=H-pt-pb;
+  const s=svg(W,H);const cMax=720,sMax=56000;
+  const x=v=>pl+v/cMax*iw, y=v=>pt+ih-v/sMax*ih;
+  const medC=300,medS=18000;
+  // quadrant shading
+  el('rect',{x:pl,y:pt,width:x(medC)-pl,height:y(medS)-pt,fill:C.rose,opacity:.05},s);          // sev-driven (top-left)
+  el('rect',{x:x(medC),y:y(medS),width:pl+iw-x(medC),height:pt+ih-y(medS),fill:C.blue,opacity:.05},s); // freq (bottom-right)
+  // grid + axis labels
+  [0,14000,28000,42000,56000].forEach(t=>{const yy=y(t);
+    el('line',{x1:pl,y1:yy,x2:pl+iw,y2:yy,stroke:'#EEF2F8'},s);
+    txt(pl-8,yy+3,fUSDk(t),{'text-anchor':'end','font-size':10,fill:C.muted},s);});
+  [0,180,360,540,720].forEach(t=>{const xx=x(t);
+    txt(xx,H-22,t,{'text-anchor':'middle','font-size':10,fill:C.muted},s);});
+  el('line',{x1:x(medC),y1:pt,x2:x(medC),y2:pt+ih,stroke:C.slate,'stroke-dasharray':'4 4',opacity:.5},s);
+  el('line',{x1:pl,y1:y(medS),x2:pl+iw,y2:y(medS),stroke:C.slate,'stroke-dasharray':'4 4',opacity:.5},s);
+  txt(pl+4,pt+12,'HIGH SEVERITY',{'font-size':9,'font-weight':700,fill:C.rose,opacity:.7,'letter-spacing':'.08em'},s);
+  txt(pl+iw-4,pt+ih-6,'HIGH FREQUENCY',{'font-size':9,'font-weight':700,fill:C.blue,opacity:.7,'text-anchor':'end','letter-spacing':'.08em'},s);
+  // axis titles
+  txt(pl+iw/2,H-4,'Claim volume  →',{'text-anchor':'middle','font-size':10.5,'font-weight':700,fill:C.ink2},s);
+  txt(16,pt+ih/2,'Avg severity  →',{'text-anchor':'middle','font-size':10.5,'font-weight':700,fill:C.ink2,transform:`rotate(-90 16 ${pt+ih/2})`},s);
+  const spMax=Math.max(...TYPES.map(t=>t.sp));
+  const col={sev:C.rose,freq:C.blue,nui:C.slate};
+  TYPES.forEach(t=>{const r=10+Math.sqrt(t.sp/spMax)*30;const cc=col[t.k];
+    el('circle',{cx:x(t.c),cy:y(t.s),r,fill:cc,opacity:.16},s);
+    el('circle',{cx:x(t.c),cy:y(t.s),r,fill:'none',stroke:cc,'stroke-width':2},s);
+    el('circle',{cx:x(t.c),cy:y(t.s),r:3,fill:cc},s);
+    const ly=y(t.s)-r-6;
+    txt(x(t.c),ly,t.n,{'text-anchor':'middle','font-size':11,'font-weight':750,fill:C.ink},s);
+    txt(x(t.c),ly+12,fUSD(t.sp),{'text-anchor':'middle','font-size':9.5,fill:C.muted},s);
+  });
+  $('matrix').appendChild(s);
+}
+
+/* ---------------- radial gauge ---------------- */
+function gauge(){
+  const W=320,H=200,cx=160,cy=170,r=120,val=1.378,max=2;
+  const s=svg(W,H);
+  const arc=(a0,a1,col,wd)=>{const p0=[cx+r*Math.cos(a0),cy+r*Math.sin(a0)],p1=[cx+r*Math.cos(a1),cy+r*Math.sin(a1)];
+    const lg=(a1-a0)>Math.PI?1:0;
+    el('path',{d:`M ${p0[0]} ${p0[1]} A ${r} ${r} 0 ${lg} 1 ${p1[0]} ${p1[1]}`,fill:'none',
+      stroke:col,'stroke-width':wd,'stroke-linecap':'round'},s);};
+  const ang=f=>Math.PI+f*Math.PI;
+  arc(ang(0),ang(1),'#EEF2F8',18);
+  arc(ang(0),ang(0.5),C.green,18);
+  arc(ang(0.5),ang(0.7),C.amber,18);
+  arc(ang(0.7),ang(val/max),C.rose,18);
+  // 100% marker
+  const m=ang(0.5);el('line',{x1:cx+(r-14)*Math.cos(m),y1:cy+(r-14)*Math.sin(m),x2:cx+(r+14)*Math.cos(m),
+    y2:cy+(r+14)*Math.sin(m),stroke:C.ink,'stroke-width':2},s);
+  txt(cx+(r+22)*Math.cos(m),cy+(r+22)*Math.sin(m)-2,'100%',{'text-anchor':'middle','font-size':10,fill:C.muted},s);
+  // needle
+  const na=ang(val/max);el('line',{x1:cx,y1:cy,x2:cx+(r-22)*Math.cos(na),y2:cy+(r-22)*Math.sin(na),
+    stroke:C.ink,'stroke-width':4,'stroke-linecap':'round'},s);
+  el('circle',{cx,cy,r:9,fill:C.ink},s);el('circle',{cx,cy,r:4,fill:'#fff'},s);
+  txt(cx,cy-34,'137.8%',{'text-anchor':'middle','font-size':30,'font-weight':800,fill:C.rose},s);
+  txt(cx,cy-16,'utilization',{'text-anchor':'middle','font-size':11,fill:C.muted},s);
+  $('gauge').appendChild(s);
+  $('gaugeStats').innerHTML=`
+    <div style="display:flex;gap:10px;margin-top:6px">
+      <div style="flex:1;background:#F7F9FD;border:1px solid var(--line);border-radius:12px;padding:10px 12px">
+        <div class="cap">Paid losses</div><div class="tnum" style="font-size:17px;font-weight:800">$38.4M</div></div>
+      <div style="flex:1;background:#F7F9FD;border:1px solid var(--line);border-radius:12px;padding:10px 12px">
+        <div class="cap">Modeled limit</div><div class="tnum" style="font-size:17px;font-weight:800">$27.8M</div></div>
+    </div>
+    <div class="footnote" style="margin-top:10px">Above 100% signals systemic under-insurance —
+      a pricing &amp; limit-adequacy review candidate.</div>`;
+}
+
+/* ---------------- spend trend + moving avg ---------------- */
+function trend(){
+  const W=620,H=230,pl=46,pr=16,pt=14,pb=28,iw=W-pl-pr,ih=H-pt-pb;
+  const s=svg(W,H);const mx=Math.max(...MSPEND);
+  const x=i=>pl+i/(MSPEND.length-1)*iw, y=v=>pt+ih-v/mx*ih;
+  [0,1e6,2e6,3e6].forEach(t=>{const yy=y(t);el('line',{x1:pl,y1:yy,x2:pl+iw,y2:yy,stroke:'#EEF2F8'},s);
+    txt(pl-7,yy+3,'$'+(t/1e6)+'M',{'text-anchor':'end','font-size':10,fill:C.muted},s);});
+  const gid='tg';const def=el('defs',{},s);const lg=el('linearGradient',{id:gid,x1:0,y1:0,x2:0,y2:1},def);
+  el('stop',{offset:0,'stop-color':C.blue,'stop-opacity':.26},lg);el('stop',{offset:1,'stop-color':C.blue,'stop-opacity':0},lg);
+  let area=`M${x(0)} ${y(0)} `+MSPEND.map((v,i)=>'L'+x(i)+' '+y(v)).join(' ')+` L${x(MSPEND.length-1)} ${y(0)} Z`;
+  el('path',{d:area,fill:`url(#${gid})`},s);
+  el('path',{d:'M'+MSPEND.map((v,i)=>x(i)+' '+y(v)).join(' L'),fill:'none',stroke:C.blue,'stroke-width':2.5},s);
+  // moving avg
+  const ma=MSPEND.map((_,i)=>{const a=MSPEND.slice(Math.max(0,i-2),i+1);return a.reduce((p,c)=>p+c,0)/a.length;});
+  el('path',{d:'M'+ma.map((v,i)=>x(i)+' '+y(v)).join(' L'),fill:'none',stroke:C.violet,'stroke-width':2,'stroke-dasharray':'5 4'},s);
+  MSPEND.forEach((v,i)=>{if(i%3===0||i===MSPEND.length-1)txt(x(i),H-9,MLAB[i],{'text-anchor':'middle','font-size':9.5,fill:C.muted},s);});
+  const li=MSPEND.length-1;el('circle',{cx:x(li),cy:y(MSPEND[li]),r:4,fill:C.blue,stroke:'#fff','stroke-width':2},s);
+  $('trend').appendChild(s);
+  const p=(MSPEND[li]-MSPEND[li-1])/MSPEND[li-1]*100;
+  $('trendDelta').textContent=(p>=0?'+':'')+p.toFixed(1)+'% MoM';
+  $('trendDelta').style.background=p<0?'#FCE4EA':'#E3F6EC';
+  $('trendDelta').style.color=p<0?'#b4143a':'#0a7d4d';
+}
+
+/* ---------------- squarified treemap ---------------- */
+function treemap(){
+  const W=380,H=250;const s=svg(W,H);
+  const total=STATES.reduce((p,c)=>p+c[1],0);
+  let data=STATES.map((d,i)=>({n:d[0],v:d[1],area:d[1]/total*W*H,
+    col:lerp('#2563EB','#9DB8F5',i/(STATES.length-1))}));
+  function worst(row,len){let s=row.reduce((p,c)=>p+c.area,0),mx=Math.max(...row.map(r=>r.area)),mn=Math.min(...row.map(r=>r.area));
+    return Math.max((len*len*mx)/(s*s),(s*s)/(len*len*mn));}
+  let rect={x:0,y:0,w:W,h:H};const out=[];let row=[];let rest=data.slice();
+  function layoutRow(row,rect){const s=row.reduce((p,c)=>p+c.area,0);const vert=rect.w>=rect.h;
+    const len=vert?rect.h:rect.w;const thick=s/len;let off=vert?rect.y:rect.x;
+    row.forEach(r=>{const l=r.area/thick;
+      out.push({...r,x:vert?rect.x:off,y:vert?off:rect.y,w:vert?thick:l,h:vert?l:thick});off+=l;});
+    if(vert){rect.x+=thick;rect.w-=thick;}else{rect.y+=thick;rect.h-=thick;}}
+  while(rest.length){const len=Math.min(rect.w,rect.h);const c=rest[0];
+    if(row.length===0||worst(row,len)>=worst([...row,c],len)){row.push(c);rest.shift();}
+    else{layoutRow(row,rect);row=[];}
+    if(rest.length===0)layoutRow(row,rect);}
+  out.forEach(r=>{el('rect',{x:r.x+1,y:r.y+1,width:Math.max(0,r.w-2),height:Math.max(0,r.h-2),
+    rx:7,fill:r.col},s);
+    if(r.w>44&&r.h>26){txt(r.x+9,r.y+19,r.n,{'font-size':13,'font-weight':800,fill:'#fff'},s);
+      txt(r.x+9,r.y+33,fUSD(r.v),{'font-size':10,fill:'#fff',opacity:.85},s);}
+    else if(r.w>30&&r.h>16){txt(r.x+6,r.y+15,r.n,{'font-size':10.5,'font-weight':700,fill:'#fff'},s);}});
+  $('treemap').appendChild(s);
+}
+
+/* ---------------- page 2 stat tiles ---------------- */
+const STATS=[
+  {ic:'⛌',col:C.rose,val:'593',sub:'open backlog (WIP)',note:'Open + Under Review'},
+  {ic:'◷',col:C.amber,val:'277',sub:'avg days open',note:'mean age, unclosed'},
+  {ic:'$',col:C.indigo,val:fUSDk(19110),sub:'avg open exposure',note:'per open claim'},
+  {ic:'✓',col:C.green,val:'1,427',sub:'closed claims',note:'70.6% of book'},
+];
+function statRow(){$('statRow').innerHTML=STATS.map(s=>`
+  <div class="card stat"><div class="top">
+    <span class="cap">${s.sub}</span><span class="ico" style="background:${s.col}">${s.ic}</span></div>
+    <div class="val" style="padding:6px 16px 0">${s.val}</div>
+    <div class="sub" style="padding:2px 16px 16px">${s.note}</div></div>`).join('');}
+
+/* ---------------- aging ladder ---------------- */
+function aging(){
+  const W=600,H=240,s=svg(W,H);const pl=20,pr=20,pt=10,bw=W-pl-pr;
+  const mx=Math.max(...AGING.map(a=>a[1]));const rh=44,gap=14;let y=pt;
+  AGING.forEach((a,i)=>{const frac=mx?a[1]/mx:0;const col=lerp('#FBBF6B','#E11D48',i/(AGING.length-1));
+    el('rect',{x:pl,y,width:bw,height:rh,rx:11,fill:'#F4F6FB'},s);
+    el('rect',{x:pl,y,width:Math.max(a[1]?14:0,bw*frac),height:rh,rx:11,fill:col,opacity:.92},s);
+    txt(pl+14,y+19,a[0],{'font-size':12.5,'font-weight':750,fill:a[1]?'#fff':C.muted},s);
+    txt(pl+14,y+34,a[2]?('avg '+fUSDk(a[2])):'no claims in band',{'font-size':10,fill:a[1]?'#fff':C.muted,opacity:.9},s);
+    txt(pl+bw-12,y+27,a[1]?fNum(a[1]):'0',{'text-anchor':'end','font-size':18,'font-weight':800,
+      fill:a[1]?(frac>.45?'#fff':C.ink):C.muted},s);
+    y+=rh+gap;});
+  $('aging').appendChild(s);
+  const past90=AGING.slice(1).reduce((p,c)=>p+c[1],0);
+  $('aging').insertAdjacentHTML('beforeend',
+    `<div class="footnote" style="margin-top:6px"><b style="color:var(--rose)">${fNum(past90)} claims (100%)</b>
+     of the backlog are already past 90 days; <b>181</b> exceed a full year.</div>`);
+}
+
+/* ---------------- lifecycle flow (segmented) ---------------- */
+function flow(){
+  const total=STATUS.reduce((p,c)=>p+c[1],0);const W=360,H=64,s=svg(W,H);let x=0;
+  STATUS.forEach(st=>{const w=st[1]/total*W;el('rect',{x:x+1,y:14,width:Math.max(0,w-2),height:36,rx:8,fill:st[2]},s);
+    if(w>54){txt(x+w/2,34,fNum(st[1]),{'text-anchor':'middle','font-size':13,'font-weight':800,fill:'#fff'},s);
+      txt(x+w/2,47,((st[1]/total*100).toFixed(0)+'%'),{'text-anchor':'middle','font-size':9.5,fill:'#fff',opacity:.85},s);}
+    x+=w;});
+  $('flow').appendChild(s);
+  $('flow').insertAdjacentHTML('beforeend',
+    STATUS.map(st=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:9px 2px;border-bottom:1px solid var(--line2)">
+      <span style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:12.5px">
+        <span class="sw" style="background:${st[2]}"></span>${st[0]}</span>
+      <span class="tnum" style="color:var(--muted)">${fNum(st[1])} &middot; ${(st[1]/total*100).toFixed(1)}%</span></div>`).join('')
+    +`<div class="footnote" style="margin-top:8px">The <b>593</b> non-closed claims (Open + Under Review)
+      form the operational backlog tracked on the left.</div>`);
+}
+
+/* ---------------- repair shop scatter ---------------- */
+function scatter(){
+  const W=620,H=300,pl=46,pr=18,pt=16,pb=40,iw=W-pl-pr,ih=H-pt-pb,s=svg(W,H);
+  const cMin=55,cMax=85,dMin=2,dMax=13;
+  const x=v=>pl+(v-cMin)/(cMax-cMin)*iw, y=v=>pt+ih-(v-dMin)/(dMax-dMin)*ih;
+  [2,5,8,11].forEach(t=>{const yy=y(t);el('line',{x1:pl,y1:yy,x2:pl+iw,y2:yy,stroke:'#EEF2F8'},s);
+    txt(pl-7,yy+3,t+'d',{'text-anchor':'end','font-size':10,fill:C.muted},s);});
+  [60,68,76,84].forEach(t=>txt(x(t),H-22,t,{'text-anchor':'middle','font-size':10,fill:C.muted},s));
+  // network avg cycle line
+  const avg=SHOPS.reduce((p,c)=>p+c[2],0)/SHOPS.length;
+  el('line',{x1:pl,y1:y(avg),x2:pl+iw,y2:y(avg),stroke:C.slate,'stroke-dasharray':'5 4',opacity:.6},s);
+  txt(pl+iw,y(avg)-5,'network avg '+avg.toFixed(1)+'d',{'text-anchor':'end','font-size':9.5,fill:C.slate},s);
+  txt(pl+iw/2,H-4,'Claims handled  →',{'text-anchor':'middle','font-size':10.5,'font-weight':700,fill:C.ink2},s);
+  txt(15,pt+ih/2,'Avg repair days  →',{'text-anchor':'middle','font-size':10.5,'font-weight':700,fill:C.ink2,transform:`rotate(-90 15 ${pt+ih/2})`},s);
+  const spMax=Math.max(...SHOPS.map(d=>d[3]));
+  SHOPS.forEach(d=>{const r=6+Math.sqrt(d[3]/spMax)*16;const col=d[2]>=9?C.rose:d[2]<=5?C.green:C.slate;
+    el('circle',{cx:x(d[1]),cy:y(d[2]),r,fill:col,opacity:.18},s);
+    el('circle',{cx:x(d[1]),cy:y(d[2]),r,fill:'none',stroke:col,'stroke-width':1.8},s);
+    el('circle',{cx:x(d[1]),cy:y(d[2]),r:2.5,fill:col},s);
+    if(d[2]>=9||d[1]>=75)txt(x(d[1]),y(d[2])-r-4,d[0].split(' ')[0],{'text-anchor':'middle','font-size':9.5,'font-weight':700,fill:C.ink2},s);});
+  $('scatter').appendChild(s);
+}
+
+/* ---------------- regional risk heat ---------------- */
+function heat(){
+  const cols=[['Open','o'],['Backlog','b'],['Avg days','d']];
+  const oMax=Math.max(...REGION.map(r=>r[1])),bMax=Math.max(...REGION.map(r=>r[2])),dMax=Math.max(...REGION.map(r=>r[3])),dMin=Math.min(...REGION.map(r=>r[3]));
+  let html='<table style="border-collapse:separate;border-spacing:0 6px"><thead><tr><th>Region</th>'
+    +cols.map(c=>`<th class="num">${c[0]}</th>`).join('')+'<th class="num">Spend</th></tr></thead><tbody>';
+  REGION.forEach(r=>{
+    const cell=(v,fr,base)=>{const bg=lerp('#F1F5FB',base,fr);const dark=fr>.6;
+      return `<td class="num"><span style="display:inline-block;min-width:46px;padding:6px 8px;border-radius:9px;
+        background:${bg};color:${dark?'#fff':C.ink};font-weight:800">${fNum(v)}</span></td>`;};
+    html+=`<tr><td class="nm">${r[0]}</td>`
+      +cell(r[1],r[1]/oMax,C.rose)
+      +cell(r[2],r[2]/bMax,C.amber)
+      +cell(r[3],(r[3]-dMin)/((dMax-dMin)||1),C.indigo)
+      +`<td class="num tnum" style="color:var(--muted)">${fUSD(r[4])}</td></tr>`;});
+  html+='</tbody></table><div class="footnote" style="margin-top:4px">Darker = higher concentration. The '
+    +'<b>South</b> leads on open work, backlog and claim age.</div>';
+  $('heat').innerHTML=html;
+}
+
+/* ---------------- customer table w/ inline heat ---------------- */
+function custTable(){
+  const mx=Math.max(...CUST.map(c=>c[1]));
+  $('custTable').innerHTML=`<table><thead><tr><th>Customer</th><th>Paid loss</th><th class="num">Open</th></tr></thead><tbody>`
+    +CUST.map(c=>`<tr><td class="nm">${c[0]}</td>
+      <td><div style="display:flex;align-items:center;gap:9px">
+        <div style="flex:1;height:8px;background:#EEF2F8;border-radius:5px;overflow:hidden;max-width:160px">
+          <div style="width:${(c[1]/mx*100).toFixed(0)}%;height:100%;background:linear-gradient(90deg,#4338CA,#2563EB);border-radius:5px"></div></div>
+        <span class="tnum" style="font-weight:700;min-width:58px">${fUSDk(c[1])}</span></div></td>
+      <td class="num">${c[2]?`<span class="delta d-dn">${c[2]}</span>`:'0'}</td></tr>`).join('')
+    +`</tbody></table>`;
+}
+
+/* ---------------- insights ---------------- */
+const INS=[
+  [C.rose,'⚖','<b>Liability is a severity outlier:</b> ~$51K per claim — nearly 3× portfolio average — on just 315 claims, yet the #1 cost pool at $16.2M. Prioritize reserve adequacy &amp; litigation management.'],
+  [C.blue,'🚗','<b>Collision is frequency-driven:</b> 699 claims (35% of volume) at $18K avg = a steady, predictable $12.6M. Leverage subrogation and repair-network pricing.'],
+  [C.slate,'◇','<b>Glass &amp; Vandalism are nuisance-tier:</b> high volume, &lt;$4K severity. Automate/fast-track to free adjuster capacity for complex files.'],
+  [C.amber,'⏳','<b>The backlog is aging:</b> 100% of 593 open claims are past 90 days and 181 exceed a year — a growing leakage &amp; reserve-development risk.'],
+  [C.green,'🔧','<b>Two slow vendors stand out:</b> Cascade (11d) &amp; Cornerstone (10d) run 2–3× the network\'s fast shops at similar volume — cycle-time renegotiation candidates.'],
+];
+function insights(){$('insights').innerHTML=INS.map(i=>`
+  <div class="insight"><span class="b" style="background:${i[0]}">${i[1]}</span><span class="t">${i[2]}</span></div>`).join('');}
+
+/* ---------------- init ---------------- */
+kpiRow();matrix();gauge();trend();treemap();
+statRow();aging();flow();scatter();heat();custTable();insights();
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');$(t.dataset.p).classList.add('active');
+}));
+</script>
+</body>
+</html>

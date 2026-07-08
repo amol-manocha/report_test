@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "3c716f0d3d79a954ff05",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 5000,
+    "width": 1920,
+    "height": 1080,
+    "tabOrder": 5000
+  },
+  "visualGroup": {
+    "displayName": "Total Spend Info",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

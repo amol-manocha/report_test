@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "exec_insights2"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bec1c90d-9810-4722-b124-d7ded9363157"
+  }
+}

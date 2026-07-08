@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Definitions Page — Wireframe</title>
+<style>
+  :root {
+    --ink:#0F1B2D; --muted:#5B6678; --dim:#94A3B8; --line:#C8D2DE;
+    --panel:#FFFFFF; --bg:#F4F6FA; --dax:#E9EEF4; --pill:#DDE5EE;
+    --blue:#2563EB; --purple:#7C3AED; --pink:#DB2777; --orange:#EA580C; --teal:#0D9488;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#5b6678; font-family:'Segoe UI',system-ui,sans-serif; padding:32px; display:flex; justify-content:center; }
+  .note { color:#fff; font-size:13px; margin:0 0 16px; opacity:.85; }
+  .wrap { width:960px; }
+  /* canvas at 1920x1080 -> scaled to 960x540 (0.5) */
+  .canvas {
+    width:960px; height:540px; background:var(--bg); position:relative;
+    border:1px solid #2a3650; box-shadow:0 18px 50px rgba(0,0,0,.45); overflow:hidden;
+    font-size:0; /* kill inline gaps; we use px positioning */
+  }
+  .box { position:absolute; }
+  /* ---- header ---- */
+  .header { left:12px; top:10px; width:936px; height:35px; background:var(--ink); border-radius:6px;
+            display:flex; align-items:center; padding:0 12px; }
+  .header .logo { width:19px; height:19px; background:var(--blue); border-radius:5px; }
+  .header .htxt { margin-left:9px; }
+  .header h1 { color:#fff; font-size:11px; font-weight:700; margin:0; line-height:1.1; }
+  .header p { color:#A9B4C6; font-size:7px; margin:2px 0 0; }
+  .header .modelpill { margin-left:auto; background:#1B2A40; border:1px solid #2C3D58; border-radius:5px;
+            color:#A9B4C6; font-size:7px; padding:4px 8px; }
+  /* ---- section labels ---- */
+  .seclabel { color:var(--ink); font-size:9px; font-weight:700; }
+  .l-a { left:12px; top:54px; }
+  .l-b { left:12px; top:190px; }
+  /* ---- Zone A: 5 page panels ---- */
+  .ppanel { top:66px; width:180px; height:116px; background:var(--panel);
+            border:1px solid var(--line); border-radius:7px; overflow:hidden; padding:9px 9px 9px 13px; }
+  .ppanel .spine { position:absolute; left:0; top:0; width:4px; height:100%; }
+  .ppanel .ptitle { font-size:8px; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:5px; }
+  .ppanel .dot { width:7px; height:7px; border-radius:50%; flex:none; }
+  .ppanel .pcount { font-size:6px; color:var(--dim); margin:2px 0 5px; }
+  .ppanel .prule { height:1px; background:#EDF1F6; margin-bottom:5px; }
+  .ppanel li { list-style:none; font-size:6.5px; color:#1E293B; margin:0 0 4px; padding-left:8px; position:relative; line-height:1.15; }
+  .ppanel ul { margin:0; padding:0; }
+  .ppanel li::before { content:'•'; position:absolute; left:0; }
+  /* ---- Zone B: measure cards ---- */
+  .mcard { width:300px; height:60px; background:var(--panel); border:1px solid var(--line);
+           border-radius:7px; padding:7px 9px; }
+  .mcard .row1 { display:flex; align-items:center; justify-content:space-between; }
+  .mcard .mname { font-size:7.5px; font-weight:700; color:var(--ink); }
+  .mcard .mpill { font-size:5.5px; color:var(--muted); background:var(--pill); border-radius:3px; padding:2px 5px; font-family:'Consolas',monospace; }
+  .mcard .mdesc { font-size:6px; color:var(--muted); margin:3px 0 4px; line-height:1.1; }
+  .mcard .mdax { font-size:5.5px; color:#0B2545; font-family:'Consolas',monospace; background:var(--dax);
+           border:1px solid #DDE5EE; border-radius:4px; padding:4px 5px; line-height:1.25;
+           white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="note">Wireframe — Definitions page (exec_insights). Shown at 50% scale (real canvas 1920×1080). Greyscale boxes = layout zones; colored accents match the live page.</p>
+  <div class="canvas">
+
+    <!-- HEADER -->
+    <div class="box header">
+      <div class="logo"></div>
+      <div class="htxt">
+        <h1>Measure Definitions &amp; Calculations</h1>
+        <p>Every measure behind the tiles on each report page — what it shows and how it's calculated.</p>
+      </div>
+      <div class="modelpill">◈ Model: autoclaims_sm · Direct Lake</div>
+    </div>
+
+    <!-- ZONE A LABEL -->
+    <div class="box seclabel l-a">Measures used on each report page</div>
+
+    <!-- ZONE A: 5 PAGE PANELS -->
+    <!-- panel positions: x = 12, 201, 390, 579, 768 (180 + 9 gap) -->
+    <div class="box ppanel" style="left:12px;">
+      <div class="spine" style="background:var(--blue);"></div>
+      <div class="ptitle"><span class="dot" style="background:var(--blue);"></span>Executive Overview</div>
+      <div class="pcount">6 items</div><div class="prule"></div>
+      <ul><li>Total Claim Amount</li><li>Claim Count</li><li>Open Claim Count</li><li>Open Claim Rate</li><li>Coverage Utilization %</li><li>Average Claim Amount</li></ul>
+    </div>
+    <div class="box ppanel" style="left:201px;">
+      <div class="spine" style="background:var(--purple);"></div>
+      <div class="ptitle"><span class="dot" style="background:var(--purple);"></span>Spend Drivers</div>
+      <div class="pcount">4 items</div><div class="prule"></div>
+      <ul><li>Total Claim Amount</li><li>Average Claim Amount</li><li>Claim Count</li><li>Coverage Utilization %</li></ul>
+    </div>
+    <div class="box ppanel" style="left:390px;">
+      <div class="spine" style="background:var(--pink);"></div>
+      <div class="ptitle"><span class="dot" style="background:var(--pink);"></span>Backlog &amp; Attention</div>
+      <div class="pcount">4 items</div><div class="prule"></div>
+      <ul><li>Open Claim Count</li><li>Open Claim Rate</li><li>Average Open Claim Amount</li><li>Total Claim Amount</li></ul>
+    </div>
+    <div class="box ppanel" style="left:579px;">
+      <div class="spine" style="background:var(--orange);"></div>
+      <div class="ptitle"><span class="dot" style="background:var(--orange);"></span>Severity &amp; Efficiency</div>
+      <div class="pcount">5 items</div><div class="prule"></div>
+      <ul><li>Average Claim Amount</li><li>Average Open Claim Amount</li><li>Average Closed Claim Amount</li><li>Closed Claim Rate</li><li>Open Claim Rate</li></ul>
+    </div>
+    <div class="box ppanel" style="left:768px;">
+      <div class="spine" style="background:var(--teal);"></div>
+      <div class="ptitle"><span class="dot" style="background:var(--teal);"></span>Claim Insights</div>
+      <div class="pcount">5 items</div><div class="prule"></div>
+      <ul><li>Requests — Claim Count</li><li>Success — Closed Claim Rate</li><li>Response — Avg Days Open</li><li>Error — Open Claim Rate</li><li>(Collision = A · Glass = B)</li></ul>
+    </div>
+
+    <!-- ZONE B LABEL -->
+    <div class="box seclabel l-b">Measure library — definitions &amp; DAX</div>
+
+    <!-- ZONE B: 14 MEASURE CARDS (3 cols x 5 rows) -->
+    <!-- col x = 12, 321, 630 ; row y = 202, 268, 334, 400, 466 (60 + 6 gap) -->
+    <!-- row 1 -->
+    <div class="box mcard" style="left:12px;  top:202px;"><div class="row1"><span class="mname">Claim Count</span><span class="mpill">0</span></div><div class="mdesc">Total number of auto claims.</div><div class="mdax">COUNTROWS('Claims')</div></div>
+    <div class="box mcard" style="left:321px; top:202px;"><div class="row1"><span class="mname">Total Claim Amount</span><span class="mpill">#,0.00</span></div><div class="mdesc">Total claim amount across all claims.</div><div class="mdax">SUM('Claims'[Claim Amount])</div></div>
+    <div class="box mcard" style="left:630px; top:202px;"><div class="row1"><span class="mname">Average Claim Amount</span><span class="mpill">#,0.00</span></div><div class="mdesc">Average claim amount across all claims.</div><div class="mdax">DIVIDE([Total Claim Amount], [Claim Count])</div></div>
+    <!-- row 2 -->
+    <div class="box mcard" style="left:12px;  top:268px;"><div class="row1"><span class="mname">Open Claim Count</span><span class="mpill">0</span></div><div class="mdesc">Claims with status Open.</div><div class="mdax">CALCULATE(COUNTROWS('Claims'), [Status]="Open")</div></div>
+    <div class="box mcard" style="left:321px; top:268px;"><div class="row1"><span class="mname">Closed Claim Count</span><span class="mpill">0</span></div><div class="mdesc">Claims with status Closed.</div><div class="mdax">CALCULATE(COUNTROWS('Claims'), [Status]="Closed")</div></div>
+    <div class="box mcard" style="left:630px; top:268px;"><div class="row1"><span class="mname">Open Claim Rate</span><span class="mpill">0.00%</span></div><div class="mdesc">Share of claims currently open.</div><div class="mdax">DIVIDE([Open Claim Count], [Claim Count])</div></div>
+    <!-- row 3 -->
+    <div class="box mcard" style="left:12px;  top:334px;"><div class="row1"><span class="mname">Closed Claim Rate</span><span class="mpill">0.00%</span></div><div class="mdesc">Share of claims currently closed.</div><div class="mdax">DIVIDE([Closed Claim Count], [Claim Count])</div></div>
+    <div class="box mcard" style="left:321px; top:334px;"><div class="row1"><span class="mname">Average Open Claim Amount</span><span class="mpill">#,0.00</span></div><div class="mdesc">Average amount of open claims only.</div><div class="mdax">DIVIDE(CALCULATE([Total Claim Amount], Open), [Open Count])</div></div>
+    <div class="box mcard" style="left:630px; top:334px;"><div class="row1"><span class="mname">Average Closed Claim Amount</span><span class="mpill">#,0.00</span></div><div class="mdesc">Average amount of closed claims only.</div><div class="mdax">DIVIDE(CALCULATE([Total Claim Amount], Closed), [Closed Count])</div></div>
+    <!-- row 4 -->
+    <div class="box mcard" style="left:12px;  top:400px;"><div class="row1"><span class="mname">Backlog Count</span><span class="mpill">#,0</span></div><div class="mdesc">Claims not yet closed (Open + Under Review).</div><div class="mdax">CALCULATE(COUNTROWS('Claims'), [Status]&lt;&gt;"Closed")</div></div>
+    <div class="box mcard" style="left:321px; top:400px;"><div class="row1"><span class="mname">Avg Days Open</span><span class="mpill">#,0</span></div><div class="mdesc">Average age in days of unclosed claims.</div><div class="mdax">AVERAGEX(FILTER('Claims', unclosed), DATEDIFF(...))</div></div>
+    <div class="box mcard" style="left:630px; top:400px;"><div class="row1"><span class="mname">Coverage Limit</span><span class="mpill">#,0</span></div><div class="mdesc">Total policy coverage limit in context.</div><div class="mdax">SUM('Policy'[Coverage Limit])</div></div>
+    <!-- row 5 -->
+    <div class="box mcard" style="left:12px;  top:466px;"><div class="row1"><span class="mname">Coverage Utilization %</span><span class="mpill">0.00%</span></div><div class="mdesc">Claim amount as a share of coverage limit.</div><div class="mdax">DIVIDE([Total Claim Amount], [Coverage Limit])</div></div>
+    <div class="box mcard" style="left:321px; top:466px;"><div class="row1"><span class="mname">Claim Insights (CI …)</span><span class="mpill">A / B</span></div><div class="mdesc">Collision (A) vs Glass Damage (B) variants.</div><div class="mdax">CALCULATE([base], ALL('Claim Type'), [Type]="Collision"/"Glass")</div></div>
+    <!-- last slot intentionally empty -->
+
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "claims_exec_p1",
+    "claims_ops_p2"
+  ],
+  "activePageName": "claims_exec_p1"
+}

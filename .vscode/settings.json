@@ -1,0 +1,37 @@
+{
+    "chat.agentSkillsLocations": {
+        ".agents/skills": true,
+        ".github/skills": true,
+        ".claude/skills": true,
+        "~/.agents/skills": true,
+        "~/.copilot/skills": true,
+        "~/.claude/skills": true,
+        "~/.vscode/extensions/synapsevscode.synapse-1.24.0/copilot/skills": true,
+        "~/.vscode/extensions/synapsevscode.synapse-1.25.0/copilot/skills": true
+    },
+    "chat.tools.terminal.autoApprove": {
+        "powerbi-report-author": true,
+        "/^node --version; powerbi-report-author --version; powerbi-desktop --version$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^node build-claims-report\\.js; powerbi-report-author validate \"c:\\\\code\\\\report_test\\\\claims_report\\.Report\" --pretty 2>&1 \\| Select-Object -Last 40$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^node build-claims-report\\.js; powerbi-report-author validate \"c:\\\\code\\\\report_test\\\\claims_report\\.Report\" --pretty 2>&1 \\| Select-Object -Last 25$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^node build-nationwide-report\\.js; powerbi-report-author validate \"c:\\\\code\\\\report_test\\\\Nationwide\\.Report\" --pretty$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "Test-Path": true,
+        "/^powershell -ExecutionPolicy Bypass -File \"C:\\\\code\\\\report_test\\\\\\.tmp_update_def\\.ps1\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "git remote": true
+    }
+}
